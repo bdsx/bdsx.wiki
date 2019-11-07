@@ -122,4 +122,14 @@ namespace fsx
     chdir(dir:string): void;
 }
 
+/**
+* Watch directory changes
+*/
+export class Watcher {
+    constructor(path:string, subtree?:boolean);
+    setOnCreate(func: (name: string) => void): void;
+    setOnDelete(func: (name: string) => void): void;
+    setOnModified(func: (name: string) => void): void;
+    setOnRename(func: (oldname: string, newname: string) => void): void;
+}
 ```
