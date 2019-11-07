@@ -1,4 +1,4 @@
-You can use append text to file with [NativeFile](https://github.com/karikera/bdsx/wiki#nativefile)
+You can append text to file with [NativeFile](https://github.com/karikera/bdsx/wiki#nativefile)
 ## File IO: Append
 ```ts
 import { NativeFile } from "bdsx";
