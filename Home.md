@@ -122,6 +122,8 @@ namespace fsx
     chdir(dir:string): void;
 }
 
+## Watcher
+```ts
 /**
 * Watch directory changes
 */
