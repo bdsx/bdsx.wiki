@@ -32,24 +32,29 @@ class NativeFile
     * @param offset position from begin of file
     * @param size reading size
     * @param callback callback, error is zero if succeeded
-    * @param buffer true = result is buffer, false = result is string
     */
-    read(offset:number, size:number, callback:(error:number, buffer:Uint8Array)=>void, buffer:true):void;
+    readBuffer(offset:number, size:number, callback:(error:number, buffer:Uint8Array)=>void):void;
     /**
     * Read as string
     * @param offset position from begin of file
     * @param size reading size
     * @param callback callback, error is zero if succeeded
-    * @param buffer true = result is buffer, false = result is string
     */
-    read(offset:number, size:number, callback:(error:number, buffer:string, bytes:number)=>void, buffer:false):void;
+    readUtf8(offset:number, size:number, callback:(error:number, buffer:string, bytes:number)=>void):void;
     /**
     * Write file
     * @param offset position from begin of file
     * @param buffer buffer for writing
     * @param callback callback, error is zero if succeeded
     */
-    write(offset:number, buffer:string|ArrayBuffer|ArrayBufferView|DataView, callback:(error:number, bytes:number)=>void):void;
+    writeBuffer(offset:number, buffer:ArrayBuffer|ArrayBufferView|DataView, callback:(error:number, bytes:number)=>void):void;
+    /**
+    * Write file
+    * @param offset position from begin of file
+    * @param buffer buffer for writing
+    * @param callback callback, error is zero if succeeded
+    */
+    writeUtf8(offset:number, buffer:string, callback:(error:number, bytes:number)=>void):void;
     close():void;
 
     static readonly WRITE:number;
