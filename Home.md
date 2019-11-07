@@ -1,14 +1,16 @@
 Welcome to the bdsx wiki!
 
-## JS API Reference
+# JS API Reference
+## setOnErrorListener
 ```ts
-
 /**
 * Catch global errors
 * default error printing is disabled if cb returns false
 */
 function setOnErrorListener(cb:(err:Error)=>void|boolean): void;
-
+```
+## NativeFile
+```ts
 /**
 * Native file, It will open file with CreateFile WinAPI function
 * Must be closed
@@ -57,7 +59,9 @@ class NativeFile
     static readonly OPEN_EXISTING:number;
     static readonly OPEN_ALWAYS:number;
 }
-
+```
+## nethook
+```ts
 /**
 * for packet listening
 */
@@ -73,7 +77,9 @@ const nethook: {
     setOnPacketAfterListener(packetId: 1, listener: (ptr: NativePointer, networkIdentifier: string, packetId: number, loginInfo: { id: string, ip: string, xuid: string }) => void | boolean): void;
     setOnConnectionClosedListener(listener: (networkIdentifier: string)=>void):void;
 };
-
+```
+## NativePointer
+```ts
 /**
 * for access native pointer
 */
@@ -97,19 +103,15 @@ class NativePointer
 }
 
 enum PacketId;
-
+```
+## fs
+```ts
 namespace fs
 {
-	function writeFile(path: string, content: string): Promise<void>;
-	function readFile(path: string): Promise<string>;
-}
-
-namespace fsx
-{
-    writeUtf8FileSync(path: string, content: string): void;
-    writeBufferFileSync(path: string, content: Bufferable): void;
-    readUtf8FileSync(path: string): string;
-    readBufferFileSync(path: string): Uint8Array;
+    function writeFileSync(path: string, content: string): Promise<void>;
+    function readFileSync(path: string): Promise<string>;
+    function writeFile(path: string, content: string): Promise<void>;
+    function readFile(path: string): Promise<string>;
 
     /**
     *  Current working directory
