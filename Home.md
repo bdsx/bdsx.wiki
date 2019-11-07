@@ -60,24 +60,29 @@ class NativeFile
     static readonly OPEN_ALWAYS:number;
 }
 ```
-## nethook
+## namespace netevent
 ```ts
 /**
-* for packet listening
+* Maybe you cannot find any documents about the parsed packet structure
+* You need to discover it self!
 */
-const nethook: {
-    /**
-    * @param packetId Listening packetId, I refer to this document: https://github.com/NiclasOlofsson/MiNET/blob/master/src/MiNET/MiNET/Net/MCPE%20Protocol%20Documentation.md
-    * @param listener Callback function, ptr is native pointer of a parsed packet, 
-    * Maybe you cannot find any document about the parsed packet structure
-    * Just Read It and Print It!
-    */
-    setOnPacketReadListener(packetId: number, listener: (ptr: NativePointer, networkIdentifier: string, packetId: number) => void | boolean): void;
-    setOnPacketAfterListener(packetId: number, listener: (ptr: NativePointer, networkIdentifier: string, packetId: number) => void | boolean): void;
-    setOnPacketAfterListener(packetId: 1, listener: (ptr: NativePointer, networkIdentifier: string, packetId: number, loginInfo: { id: string, ip: string, xuid: string }) => void | boolean): void;
-    setOnConnectionClosedListener(listener: (networkIdentifier: string)=>void):void;
-};
+export function before<ID extends PacketId>(id:ID):CapsuledEvent<BeforeListener<ID>>;
+/**
+* Maybe you cannot find any documents about the parsed packet structure
+* You need to discover it self!
+*/
+function after<ID extends PacketId>(id:ID):CapsuledEvent<AfterListener<ID>>;
+const close:CapsuledEvent<(networkIdentifier:string)=>void>;
 ```
+T: function that returns boolean or void
+## krevent.CapsuledEvent
+interface CapsuledEvent<T> {
+    isEmpty(): boolean;
+    on(listener: T): void;
+    onBefore(listener: T, needle: T): void;
+    onAfter(listener: T, needle: T): void;
+    remove(listener: T): boolean;
+}
 ## NativePointer
 ```ts
 /**
