@@ -66,7 +66,7 @@ class NativeFile
 * Maybe you cannot find any documents about the parsed packet structure
 * You need to discover it self!
 */
-export function before<ID extends PacketId>(id:ID):CapsuledEvent<BeforeListener<ID>>;
+function before<ID extends PacketId>(id:ID):CapsuledEvent<BeforeListener<ID>>;
 /**
 * Maybe you cannot find any documents about the parsed packet structure
 * You need to discover it self!
