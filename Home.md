@@ -101,6 +101,16 @@ class NativePointer
     getAddressHigh():number;
     getAddressLow():number;
     move(lowBits: number, highBits?: number): void;
+
+    /**
+     * allocate native memory, It needs to free
+     */
+    alloc(size: number):void;
+    /**
+     * free native memory
+     */
+    free():void;
+
     readUint8(): number;
     readUint16(): number;
     readUint32(): number;
