@@ -5,7 +5,7 @@ Welcome to the bdsx wiki!
 ```ts
 /**
 * Catch global errors
-* default error printing is disabled if cb returns false
+* if cb returns false, then default error printing is disabled
 */
 function setOnErrorListener(cb:(err:Error)=>void|boolean): void;
 ```
