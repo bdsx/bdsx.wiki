@@ -81,6 +81,7 @@ const close:CapsuledEvent<(networkIdentifier:string)=>void>;
 ```
 T: function that returns boolean or void
 ## krevent.CapsuledEvent
+```ts
 interface CapsuledEvent<T> {
     isEmpty(): boolean;
     on(listener: T): void;
@@ -88,6 +89,7 @@ interface CapsuledEvent<T> {
     onAfter(listener: T, needle: T): void;
     remove(listener: T): boolean;
 }
+```
 ## NativePointer
 ```ts
 /**
