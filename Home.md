@@ -193,9 +193,42 @@ namespace fs
 */
 export class Watcher {
     constructor(path:string, subtree?:boolean);
-    setOnCreate(func: (name: string) => void): void;
-    setOnDelete(func: (name: string) => void): void;
+    setOnCreated(func: (name: string) => void): void;
+    setOnDeleted(func: (name: string) => void): void;
     setOnModified(func: (name: string) => void): void;
-    setOnRename(func: (oldname: string, newname: string) => void): void;
+    setOnRenamed(func: (oldname: string, newname: string) => void): void;
 }
+```
+* Example
+```ts
+import {Watcher} from 'bdsx';
+const watcher = new Watcher(".");
+watcher.setOnCreated(name=>console.log(`${name} created`));
+watcher.setOnDeleted(name=>console.log(`${name} deleted`));
+watcher.setOnModified(name=>console.log(`${name} modified`));
+watcher.setOnRenamed(name=>console.log(`${name} renamed`));
+```
+## NativeModule
+```ts
+
+/**
+ * Load external DLL
+ * You can call native functions by name
+ */
+export class NativeModule
+{
+    constructor(moduleName:string);
+    get(name:string):NativeFunction|null;
+}
+
+```
+* Example
+```ts
+import { NativeModule } from "bdsx/native";
+const kernel32 = new NativeModule("Kernel32.dll");
+const user32 = new NativeModule("User32.dll");
+const GetConsoleWindow = kernel32.get("GetConsoleWindow");
+const SetWindowText = user32.get("SetWindowTextW");
+const wnd = GetConsoleWindow!();
+SetWindowText!(wnd, "BDSX Window!!!");
 ```
