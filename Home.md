@@ -79,9 +79,11 @@ function before<ID extends PacketId>(id:ID):CapsuledEvent<BeforeListener<ID>>;
 function after<ID extends PacketId>(id:ID):CapsuledEvent<AfterListener<ID>>;
 const close:CapsuledEvent<(networkIdentifier:string)=>void>;
 ```
-T: function that returns boolean or void
 ## krevent.CapsuledEvent
 ```ts
+/**
+ * T: function that returns value or void
+ */
 interface CapsuledEvent<T> {
     isEmpty(): boolean;
     on(listener: T): void;
