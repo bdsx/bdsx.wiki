@@ -9,16 +9,3 @@ Welcome to the bdsx wiki!
 */
 function setOnErrorListener(cb:(err:Error)=>void|boolean): void;
 ```
-## krevent.CapsuledEvent
-```ts
-/**
- * T: function that returns value or void
- */
-interface CapsuledEvent<T> {
-    isEmpty(): boolean;
-    on(listener: T): void;
-    onBefore(listener: T, needle: T): void;
-    onAfter(listener: T, needle: T): void;
-    remove(listener: T): boolean;
-}
-```
