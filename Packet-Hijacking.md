@@ -1,7 +1,7 @@
 
 ### namespace netevent
 ```ts
-enum PacketId{};
+enum PacketId {}
 /**
 * Maybe you cannot find any documents about the parsed packet structure
 * You need to discover it self!
