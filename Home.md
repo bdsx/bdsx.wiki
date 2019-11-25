@@ -114,23 +114,3 @@ class NativePointer
 
 enum PacketId;
 ```
-## fs
-```ts
-namespace fs
-{
-    function writeFileSync(path: string, content: string): Promise<void>;
-    function readFileSync(path: string): Promise<string>;
-    function writeFile(path: string, content: string): Promise<void>;
-    function readFile(path: string): Promise<string>;
-
-    /**
-    *  Current working directory
-    */
-    cwd(): string;
-
-    /**
-    *  Change directory
-    */
-    chdir(dir:string): void;
-}
-```
