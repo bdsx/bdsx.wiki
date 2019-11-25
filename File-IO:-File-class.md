@@ -59,6 +59,8 @@ class File
 ```ts
 
 const file = new File("foobar.txt");
-file.write();
+file.read(0, 1024).then(data=>{
+    console.log(data);
+});
 
 ```
