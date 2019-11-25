@@ -9,20 +9,6 @@ Welcome to the bdsx wiki!
 */
 function setOnErrorListener(cb:(err:Error)=>void|boolean): void;
 ```
-## namespace netevent
-```ts
-/**
-* Maybe you cannot find any documents about the parsed packet structure
-* You need to discover it self!
-*/
-function before<ID extends PacketId>(id:ID):CapsuledEvent<BeforeListener<ID>>;
-/**
-* Maybe you cannot find any documents about the parsed packet structure
-* You need to discover it self!
-*/
-function after<ID extends PacketId>(id:ID):CapsuledEvent<AfterListener<ID>>;
-const close:CapsuledEvent<(networkIdentifier:string)=>void>;
-```
 ## krevent.CapsuledEvent
 ```ts
 /**
