@@ -4,7 +4,7 @@
  * Load external DLL
  * You can call native functions by name
  */
-export class NativeModule
+class NativeModule
 {
     constructor(moduleName:string);
     get(name:string):NativeFunction|null;
