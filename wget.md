@@ -1,4 +1,4 @@
-get HTTP/HTTPS pages
+get HTTP/HTTPS pages as string
 
 ```ts
 import { wget } from 'bdsx';
