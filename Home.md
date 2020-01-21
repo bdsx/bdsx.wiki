@@ -1,1 +1,1 @@
-Welcome to the bdsx wiki!
+Welcome to BDSX wiki!
