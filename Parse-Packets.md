@@ -10,7 +10,7 @@ netevent.raw(PacketId.Text).on((ptr, size)=>{
     console.log(ptr.readUint8()); // type
     console.log(ptr.readUint8()); // needsTranslation 
 
-    // implements the rough readString
+    // implements a rough readString
     function readString():string
     {
         const len = ptr.readUint8(); // string length, it will extends when over 0x80(128)
