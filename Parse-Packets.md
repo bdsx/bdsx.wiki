@@ -1,6 +1,6 @@
 
 
-Parse packets from raw packets
+Parse packets from raw packets  
 They can be parsed likes `decodePayload` of [PMMP](https://github.com/pmmp/PocketMine-MP/blob/stable/src/pocketmine/network/mcpe/protocol)
 ```ts
 // This example is rough, I will fix it soon
