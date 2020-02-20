@@ -28,6 +28,7 @@ netevent.before(PacketId.Login).on(ptr=>{
 netevent.after(PacketId.Login).on((ptr, networkIdentifier, packetId, loginInfo) => {
     // C++ class packet, Non-Cancelable(It's already executed)
     const ip = networkIdentifier.getAddress();
+    const loginInfo = netevent.readLoginPacket(ptr);
     console.log(`${loginInfo.id}> IP=${ip}, XUID=${loginInfo.xuid}`);
 });
 
