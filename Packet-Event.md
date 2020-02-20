@@ -19,7 +19,14 @@ const close:CapsuledEvent<(networkIdentifier:string)=>void>;
 ```ts
 
 import { netevent, PacketId } from "bdsx";
+netevent.raw(PacketId.Login).on((ptr, size)=>{
+    // Serialized packet buffer, Cancelable
+});
+netevent.before(PacketId.Login).on(ptr=>{
+    // C++ class packet, Cancelable
+});
 netevent.after(PacketId.Login).on((ptr, networkIdentifier, packetId, loginInfo) => {
+    // C++ class packet, Non-Cancelable(It's already executed)
     const ip = networkIdentifier.getAddress();
     console.log(`${loginInfo.id}> IP=${ip}, XUID=${loginInfo.xuid}`);
 });
