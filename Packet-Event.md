@@ -25,7 +25,7 @@ netevent.raw(PacketId.Login).on((ptr, size)=>{
 netevent.before(PacketId.Login).on(ptr=>{
     // C++ class packet, Cancelable
 });
-netevent.after(PacketId.Login).on((ptr, networkIdentifier, packetId, loginInfo) => {
+netevent.after(PacketId.Login).on((ptr, networkIdentifier) => {
     // C++ class packet, Non-Cancelable(It's already executed)
     const ip = networkIdentifier.getAddress();
     const loginInfo = netevent.readLoginPacket(ptr);
