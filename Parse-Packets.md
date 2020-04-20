@@ -1,7 +1,6 @@
-
-
-Parse packets from raw packets  
+## Parse packets from raw packets  
 They can be parsed likes `decodePayload` of [PMMP](https://github.com/pmmp/PocketMine-MP/blob/stable/src/pocketmine/network/mcpe/protocol)
+### Example
 ```ts
 // This example is rough, I will fix it soon
 import { netevent, PacketId } from 'bdsx';
@@ -28,7 +27,9 @@ netevent.raw(PacketId.Text).on((ptr, size)=>{
 });
 ```
 
-Parse packets from C++ packets
+## Parse packets from C++ packets.  
+I could not find documentation about C++ packet structure. Maybe you should discover it yourself
+### Example
 ```ts
 import { netevent, PacketId } from 'bdsx';
 
