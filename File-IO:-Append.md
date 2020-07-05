@@ -1,3 +1,7 @@
+## Deprecated
+It's deprecated, Please use node.js instead
+
+##
 You can append text to file with [NativeFile](https://github.com/karikera/bdsx/wiki#nativefile)
 ## File IO: Append
 ```ts
