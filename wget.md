@@ -1,4 +1,9 @@
-get HTTP/HTTPS pages as string
+## Deprecated
+It's deprecated, Please use node.js instead
+
+##
+
+get HTTP/HTTPS pages as a string
 
 ```ts
 import { wget } from 'bdsx';
