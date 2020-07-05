@@ -1,3 +1,8 @@
+## Deprecated
+It's deprecated, Please use node.js instead
+
+##
+
 ### Reference
 ```ts
 export function wget(url:string):Promise<string>;
