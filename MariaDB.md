@@ -1,3 +1,7 @@
+## Deprecated
+It's deprecated, Please use node.js instead
+
+##
 MariaDB Access.  
 You need the DB server If you want to use this API
 
