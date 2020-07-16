@@ -1,6 +1,7 @@
 You can debug Javascript with Visual Studio Code.
 
-First, Need to make `.vscode/launch.json`
+BDSX basically kind of node.js.  
+You can set `runtimeExecutable` to `bedrock_server.exe`.  
 ## .vscode/launch.json
 ```json
 {
@@ -23,3 +24,12 @@ First, Need to make `.vscode/launch.json`
 
 Fill [path_to_home], You can use an environment variable with "${env:var_name}"  
 And then, Run it with F5
+
+ChakraCore does not support `spread in object literals`. but VSCode 1.47.0 will inject a script with `spread in object literals` to node.js.  
+You need to disable it.
+## .vscode/settings.json
+```json
+{
+    "debug.javascript.usePreview": false
+}
+```
