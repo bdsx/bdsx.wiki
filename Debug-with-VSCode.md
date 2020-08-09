@@ -15,6 +15,7 @@ You can set `runtimeExecutable` to `bedrock_server.exe`.
             "type": "node",
             "request": "launch",
             "name": "Launch Program",
+            "timeout": 30000,
             "args": ["${workspaceFolder}"],
             "skipFiles": [
                 "<node_internals>/**"
