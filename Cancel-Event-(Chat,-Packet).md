@@ -1,7 +1,7 @@
 Some events are cancelable.  
 If you return `CANCEL` object on event, It will canceled.
 ```ts
-import { chat, CANCEL, PacketId } from "bdsx";
+import { chat, CANCEL, netevent, PacketId } from "bdsx";
 chat.on(ev=>{
    if (ev.message.startsWith('!'))
    {
