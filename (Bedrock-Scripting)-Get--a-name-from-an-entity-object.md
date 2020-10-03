@@ -1,5 +1,6 @@
+
 ```ts
-system.listenForEvent(MinecraftComponent.Nameable, ev=>{
+system.listenForEvent(ReceiveFromMinecraftServer.EntityCreated, ev=>{
     const entity = ev.data.entity;
     const nameable = system.getComponent(entity, MinecraftComponent.Nameable);
     if (nameable) {
@@ -9,3 +10,7 @@ system.listenForEvent(MinecraftComponent.Nameable, ev=>{
     }
 });
 ```
+> This is TypeScript example.  
+> If you want to use it in JavaScript. You need to replace  
+> `ReceiveFromMinecraftServer.EntityCreated` to `"minecraft:entity_created"` and  
+> `MinecraftComponent.Nameable` to `"minecraft:nameable"`  
