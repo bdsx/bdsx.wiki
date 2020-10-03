@@ -13,5 +13,5 @@ function displayChat(message:string) {
 
 > This is TypeScript example.
 > If you want to use it in JavaScript. You need to replace  
-> SendToMinecraftServer.DisplayChat to "minecraft:display_chat_event" and
+> SendToMinecraftServer.DisplayChat to "minecraft:display_chat_event" and  
 > displayChat(message:string) to displayChat(message)
