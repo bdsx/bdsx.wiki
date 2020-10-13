@@ -6,7 +6,7 @@ They can be parsed likes `decodePayload` of [PMMP](https://github.com/pmmp/Pocke
 import { netevent, PacketId } from 'bdsx';
 
 netevent.raw(PacketId.Text).on((ptr, size)=>{
-    ptr.move(1); // first byte is the packet id
+    ptr.move(1); // the first byte is the packet id
     console.log(ptr.readUint8()); // type
     console.log(ptr.readUint8()); // needsTranslation 
 
