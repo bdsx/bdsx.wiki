@@ -10,21 +10,10 @@ netevent.raw(PacketId.Text).on((ptr, size)=>{
     console.log(ptr.readUint8()); // type
     console.log(ptr.readUint8()); // needsTranslation 
 
-    // implements a rough readString
-    function readString():string
-    {
-        const len = ptr.readUint8(); // string length, it will extends when over 0x80(128)
-        let str = '';
-        for (let i=0;i<len;i++)
-        {
-            str += String.fromCharCode(ptr.readUint8()); // read character
-        }
-        return str;
-    }
-    console.log(readString()); // sourceName
-    console.log(readString()); // message
-    console.log(readString()); // xboxUserId
-    console.log(readString()); // platformChatId
+    console.log(ptr.readVarString()); // sourceName
+    console.log(ptr.readVarString()); // message
+    console.log(ptr.readVarString()); // xboxUserId
+    console.log(ptr.readVarString()); // platformChatId
 });
 ```
 
