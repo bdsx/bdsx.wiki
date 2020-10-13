@@ -1,5 +1,8 @@
 ## Parse packets from raw packets  
-They can be parsed likes `decodePayload` of [PMMP](https://github.com/pmmp/PocketMine-MP/blob/stable/src/pocketmine/network/mcpe/protocol)
+They can be parsed likes `decodePayload` of PMMP  
+PMMP Packet Protocols: [https://github.com/pmmp/PocketMine-MP/blob/stable/src/pocketmine/network/mcpe/protocol](https://github.com/pmmp/PocketMine-MP/blob/stable/src/pocketmine/network/mcpe/protocol)  
+Stream readers comparation: [https://github.com/karikera/bdsx/wiki/PMMP's-BinaryStream-vs-bdsx's-NativePointer](https://github.com/karikera/bdsx/wiki/PMMP's-BinaryStream-vs-bdsx's-NativePointer)
+
 ### Example
 ```ts
 // This example is rough, I will fix it soon
