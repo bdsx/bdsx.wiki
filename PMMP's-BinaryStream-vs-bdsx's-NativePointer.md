@@ -1,6 +1,7 @@
 PMMP implements almost packet protocols.  
 It's helpful. When parsing raw packets.  
 [https://github.com/pmmp/PocketMine-MP/tree/stable/src/pocketmine/network/mcpe/protocol](https://github.com/pmmp/PocketMine-MP/tree/stable/src/pocketmine/network/mcpe/protocol)
+* `readBin(n)` - in fact, this function is not published now. use `readString(n*2, Encoding.None)` instead.
 
 | function         |       PMMP       |    bdsx    |   |
 |------------------|------------------|------------|---|
