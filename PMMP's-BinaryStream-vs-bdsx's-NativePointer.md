@@ -8,12 +8,13 @@ It's helpful. When parsing raw packets.
 | 1 byte / signed   | ❌              | readInt8    | |
 | 1 byte / unsigned | getByte          | readUint8  | |
 | 2 bytes / signed  | getSignedLShort  | readInt16  | |
-| 2 bytes / unsigned | getLShort       | readUint16 | |
+| 2 bytes / unsigned| getLShort        | readUint16 | |
 | 4 bytes / signed  | ❌              | readInt32   | |
 | 4 bytes / unsigned | getLInt         | readUint32 | | 
 | 8 bytes / signed   | ❌             | ❌         | |
 | 8 bytes / unsigned | getLLong        | ❌         | JS does not support 64bits integer, use readBin(4) instead |
 | 8 bytes / pointer | ❌              | readPointer | |
+| 16 bytes / uuid   | getUUID()        | ❌          | use readBin(8) instead |
 | n bytes / string | get(n)            | readString(n, encoding) | encoding is optional<br>defualt encoding is UTF-8<br>JS will store string to UTF-16|
 | n bytes / binary | get(n)            | readBuffer(n) | it will read as Uint8Array |
 | n bytes / binary | get(n)            | readBuffer(n) | it will read as Uint8Array |
