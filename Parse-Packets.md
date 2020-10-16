@@ -8,7 +8,7 @@ Stream readers comparation: [https://github.com/karikera/bdsx/wiki/PMMP's-Binary
 // This example is rough, I will fix it soon
 import { netevent, PacketId } from 'bdsx';
 
-netevent.raw(PacketId.Text).on((ptr, size)=>{
+netevent.raw(PacketId.Text).on((ptr, size, networkIdentifier)=>{
     ptr.move(1); // the first byte is the packet id
     console.log(ptr.readUint8()); // type
     console.log(ptr.readUint8()); // needsTranslation 
@@ -26,7 +26,7 @@ I could not find documentation about C++ packet structure. Maybe you should disc
 ```ts
 import { netevent, PacketId } from 'bdsx';
 
-netevent.before(PacketId.Text).on(ptr=>{ // TextPacket
+netevent.before(PacketId.Text).on((ptr, networkIdentifier)=>{ // TextPacket
 // getCxxString can read the C++ std::string as the javascript string
     const name = ptr.getCxxString(0x30);
     const message = ptr.getCxxString(0x50);
