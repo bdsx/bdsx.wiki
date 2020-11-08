@@ -20,7 +20,6 @@ It's helpful. When parsing raw packets.
 | 16 bytes / uuid   | getUUID()        | ❌          | use readBin(8) instead |
 | n bytes / string | get(n)            | readString(n, encoding) | encoding is optional<br>defualt encoding is UTF-8<br>JS will store string to UTF-16|
 | n bytes / binary | get(n)            | readBuffer(n) | it will read as Uint8Array |
-| n bytes / binary | get(n)            | readBuffer(n) | it will read as Uint8Array |
 | n*2 bytes / binary-2 | ❌           | readBin(n) | |
 | 1-∞ bytes / string | getString       | readVarString | Variable length string |
 | 1-5 bytes / signed | getVarInt       | readVarInt | Variable length integer |
