@@ -15,6 +15,8 @@ It's helpful. When parsing raw packets.
 | 8 bytes / signed   | ❌             | ❌         | |
 | 8 bytes / unsigned | getLLong        | ❌         | JS does not support 64bits integer, use readBin(4) instead |
 | 8 bytes / pointer | ❌              | readPointer | |
+| 4 bytes / float   | getLFloat       | readFloat32 | |
+| 8 bytes / float   | ❌              | readFloat64 | |
 | 16 bytes / uuid   | getUUID()        | ❌          | use readBin(8) instead |
 | n bytes / string | get(n)            | readString(n, encoding) | encoding is optional<br>defualt encoding is UTF-8<br>JS will store string to UTF-16|
 | n bytes / binary | get(n)            | readBuffer(n) | it will read as Uint8Array |
