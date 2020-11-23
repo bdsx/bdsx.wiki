@@ -6,5 +6,5 @@ Wine(for Linux)
 npm i bdsx -g # If you use linux, maybe it needs sudo
 # Run BDSX
 bdsx example ./example # make example project to './example'
-bdsx ./example # run BDSX with './example', it will read 'main' of 'path/package.json
+bdsx ./example # run BDSX with './example', it will read 'main' of './example/package.json'
 ```
