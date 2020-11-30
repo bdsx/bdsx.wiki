@@ -1,4 +1,4 @@
-A simple typescript function to transfer players to other servers.
+A simple typescript function for transferring players to other servers.
 
 ```ts
 import { PacketId, createPacket, sendPacket } from "bdsx";
