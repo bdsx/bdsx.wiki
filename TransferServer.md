@@ -1,6 +1,6 @@
 A simple typescript function to transfer players to other servers.
 
-```js
+```ts
 import { PacketId, createPacket, sendPacket } from "bdsx";
 
 function transferServer(networkIdentifier, address/*string*/, port/*integer*/) {
