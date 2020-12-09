@@ -1,6 +1,6 @@
-bdsx IP-ban feature is not permanent, It will lose all when it shutdown.
-it needs to store and re-add.
-bdsx will skip all packets at receiving before reaching BDS. so clients cannot receive any message.
+bdsx IP-ban feature is not permanent, It will lose all when it shutdown.  
+it needs to store and re-add.  
+bdsx will skip all packets at receiving before reaching BDS. so clients cannot receive any message.  
 ```ts
 
 import { ipfilter } from 'bdsx';
