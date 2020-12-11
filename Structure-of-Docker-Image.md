@@ -6,3 +6,20 @@ and install bdsx with npm.
 * `/root/.bds` - BDS directory. It has `server.properties`
 
 The bdsx image will start with launch. It's connectable without any configuration.
+
+* Dockerfile - [version] is filled up with the image version.
+```dockerfile
+FROM alpine
+
+RUN apk update
+RUN apk add freetype nodejs npm wine
+RUN npm i -g bdsx@[version] -g
+RUN echo [version]&bdsx i -y
+RUN echo [version]&bdsx example ~
+/bdsx
+WORKDIR ~/bdsx
+EXPOSE 19132
+
+ENTRYPOINT /usr/bin/bdsx ~/bdsx
+```
+
