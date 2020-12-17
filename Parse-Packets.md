@@ -21,7 +21,8 @@ netevent.raw(PacketId.Text).on((ptr, size, networkIdentifier)=>{
 ```
 
 ## Parse packets from C++ packets.  
-I could not find documentation about C++ packet structure. Maybe you should discover it yourself
+There are few documents about C++ packet structure. Maybe you should discover it yourself  
+https://github.com/karikera/bdsx/wiki/Structure-of-Cxx-packets  
 ### Example
 ```ts
 import { netevent, PacketId } from 'bdsx';
