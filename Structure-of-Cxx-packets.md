@@ -6,9 +6,9 @@ Packets have common fields under 0x28 bytes. no need to touch them.
 
 | Offset    | Type                   | Description   |
 |-----------|------------------------|---------------|
-| 0x00~0x08 | vftable                | a virtual function table of std::shared_ptr |
-| 0x08~0x0c | int                    | (unknown)     |
-| 0x0c~0x10 | int                    | (unknown)     |
+| 0x00~0x08 | vftable                | a field for std::shared_ptr |
+| 0x08~0x0c | int                    | _Uses, a field for std::shared_ptr |
+| 0x0c~0x10 | int                    | _Weaks, a field for std::shared_ptr |
 | 0x10~0x18 | vftable                | a virtual function table of the packet class |
 | 0x18~0x1c | int                    | (unknown)     |
 | 0x1c~0x20 | int                    | (unknown)     |
