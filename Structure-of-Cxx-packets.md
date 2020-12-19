@@ -28,3 +28,11 @@ Packets have common fields under 0x28 bytes. no need to touch them.
 |-----------|------------------------|---------------|
 | 0x28~0x30 | ???                    |               |
 | 0x30~0x50 | std::string            | message       |
+
+* ModalFormRequestPacket
+
+| Offset    | Type                   | Description   |
+|-----------|------------------------|---------------|
+| 0x28~0x2c | uint32_t               | type?         |
+| 0x2c~0x30 | ???                    | dummy for alignment |
+| 0x30~0x50 | std::string            | json?         |
