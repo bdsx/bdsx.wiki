@@ -1,9 +1,23 @@
+In the low-level program, The whole is an array of bytes.  
+C++ packets are also an array of bytes.
+
+* Common fields of packets
+Packets have common fields under 0x28 bytes. no need to touch them.
+| Offset    | Type                   | Description   |
+|-----------|------------------------|---------------|
+| 0x00~0x08 | vftable                | a virtual function table of std::shared_ptr |
+| 0x08~0x0c | int                    | (unknown)     |
+| 0x0c~0x10 | int                    | (unknown)     |
+| 0x10~0x18 | vftable                | a virtual function table of the packet class |
+| 0x18~0x1c | int                    | (unknown)     |
+| 0x1c~0x20 | int                    | (unknown)     |
+| 0x20~0x22 | uint16_t               | (unknown)     |
+| 0x22~0x28 | ???                    |               |
+
 * TransferPacket
 
 | Offset    | Type                   | Description   |
 |-----------|------------------------|---------------|
-| 0x00~0x08 | Virtual function Table |               |
-| 0x08~0x28 | ???                    |               |
 | 0x28~0x48 | std::string            | address       |
 | 0x48~0x50 | uint16_t               | port number   |
 
@@ -11,6 +25,5 @@
 
 | Offset    | Type                   | Description   |
 |-----------|------------------------|---------------|
-| 0x00~0x08 | Virtual function Table |               |
-| 0x08~0x30 | ???                    |               |
+| 0x28~0x30 | ???                    |               |
 | 0x30~0x50 | std::string            | message       |
