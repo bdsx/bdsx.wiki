@@ -1,7 +1,8 @@
 In the low-level program, The whole is an array of bytes.  
-C++ packets are also an array of bytes.
+C++ packets are also an array of bytes.  
+the best way to dig it up. need to reverse it from the program.  
 
-* Common fields of packets
+### Common fields of packets
 Packets have common fields under 0x28 bytes. no need to touch them.
 
 | Offset    | Type                   | Description   |
@@ -15,21 +16,21 @@ Packets have common fields under 0x28 bytes. no need to touch them.
 | 0x20~0x22 | uint16_t               | (unknown)     |
 | 0x22~0x28 | ???                    | dummy for alignment |
 
-* TransferPacket
+### TransferPacket
 
 | Offset    | Type                   | Description   |
 |-----------|------------------------|---------------|
 | 0x28~0x48 | std::string            | address       |
 | 0x48~0x50 | uint16_t               | port number   |
 
-* DisconnectPacket
+### DisconnectPacket
 
 | Offset    | Type                   | Description   |
 |-----------|------------------------|---------------|
 | 0x28~0x30 | ???                    |               |
 | 0x30~0x50 | std::string            | message       |
 
-* ModalFormRequestPacket
+### ModalFormRequestPacket
 
 | Offset    | Type                   | Description   |
 |-----------|------------------------|---------------|
