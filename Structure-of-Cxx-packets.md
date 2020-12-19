@@ -13,7 +13,7 @@ Packets have common fields under 0x28 bytes. no need to touch them.
 | 0x18~0x1c | int                    | (unknown)     |
 | 0x1c~0x20 | int                    | (unknown)     |
 | 0x20~0x22 | uint16_t               | (unknown)     |
-| 0x22~0x28 | ???                    |               |
+| 0x22~0x28 | ???                    | dummy for alignment |
 
 * TransferPacket
 
