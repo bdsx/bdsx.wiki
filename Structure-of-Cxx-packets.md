@@ -3,6 +3,7 @@ C++ packets are also an array of bytes.
 
 * Common fields of packets
 Packets have common fields under 0x28 bytes. no need to touch them.
+
 | Offset    | Type                   | Description   |
 |-----------|------------------------|---------------|
 | 0x00~0x08 | vftable                | a virtual function table of std::shared_ptr |
