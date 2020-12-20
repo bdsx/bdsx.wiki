@@ -34,6 +34,6 @@ Packets have common fields under 0x28 bytes. no need to touch them.
 
 | Offset    | Type                   | Description   |
 |-----------|------------------------|---------------|
-| 0x28~0x2c | uint32_t               | type?         |
+| 0x28~0x2c | uint32_t               | form Id         |
 | 0x2c~0x30 | ???                    | dummy for alignment |
-| 0x30~0x50 | std::string            | json?         |
+| 0x30~0x50 | std::string            | form content         |
