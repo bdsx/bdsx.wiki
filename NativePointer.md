@@ -1,5 +1,11 @@
-
 ### NativePointer
+
+Accessing native address with JS.  
+It's unsafe functions.  
+It has similar methods with PMMP's BinaryStream  
+[PMMP's-BinaryStream-vs-bdsx's-NativePointer](https://github.com/karikera/bdsx/wiki/PMMP's-BinaryStream-vs-bdsx's-NativePointer)
+
+
 ```ts
 /**
 * for access native pointer
