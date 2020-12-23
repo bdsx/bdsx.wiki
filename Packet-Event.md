@@ -9,6 +9,8 @@ Receiving packet listener
 Sending packet listener
 * `netevent.send`(broken)
 
+packet listeners use `NativePointer` to access the native buffer.
+
 ### namespace netevent
 ```ts
 enum PacketId {}
