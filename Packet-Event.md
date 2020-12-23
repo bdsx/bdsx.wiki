@@ -9,7 +9,7 @@ Receiving packet listener
 Sending packet listener
 * `netevent.send`(broken)
 
-packet listeners use `NativePointer` to access the native buffer.
+packet listeners use [NativePointer](https://github.com/karikera/bdsx/wiki/NativePointer) to access the native buffer.
 
 ### namespace netevent
 ```ts
