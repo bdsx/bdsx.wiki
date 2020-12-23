@@ -22,7 +22,6 @@ function before<ID extends PacketId>(id:ID):CapsuledEvent<BeforeListener<ID>>;
 function after<ID extends PacketId>(id:ID):CapsuledEvent<AfterListener<ID>>;
 const close:CapsuledEvent<(networkIdentifier:NetworkIdentifier)=>void>;
 ```
-
 ### Example
 ```ts
 
@@ -41,6 +40,8 @@ netevent.after(PacketId.Login).on((ptr, networkIdentifier) => {
 });
 
 ```
+
+# Parse packets
 ## Parse packets from raw packets  
 They can be parsed likes `decodePayload` of PMMP  
 PMMP Packet Protocols: [https://github.com/pmmp/PocketMine-MP/blob/stable/src/pocketmine/network/mcpe/protocol](https://github.com/pmmp/PocketMine-MP/blob/stable/src/pocketmine/network/mcpe/protocol)  
