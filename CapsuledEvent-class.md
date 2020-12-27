@@ -1,4 +1,4 @@
-this class is kind of EventEmitter but just one event
+this class is a kind of EventTarget with just one event
 
 ### krevent.CapsuledEvent
 ```ts
