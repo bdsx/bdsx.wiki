@@ -18,5 +18,5 @@ command.hook.on((cmd, origin)=>{
 > If you want to use it in JavaScript. You need to replace  
 > `import { command } from "bdsx";` to `const { command } = require("bdsx");`
 
-* Register commands to the command list
+* Register commands to the command list  
 BDSX can't register commands yet.
