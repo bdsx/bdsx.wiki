@@ -46,6 +46,6 @@ Packets have common fields under 0x28 bytes. no need to touch them.
 | 0x2c~0x30 | float                  | x?            |
 | 0x30~0x34 | float                  | y?            |
 | 0x34~0x38 | float                  | z?            |
-| 0x38~0x39  | bool                   | respawn       |
+| 0x38~0x39 | bool                   | respawn       |
 
 
