@@ -2,7 +2,7 @@
 import { command } from "bdsx";
 command.hook.on((cmd, origin)=>{
     switch (cmd) {
-    case 'whoami':
+    case '/whoami':
         if (origin === "Server") {
             console.log('You are the server console');
         } else {
