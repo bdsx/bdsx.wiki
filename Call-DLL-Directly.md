@@ -6,18 +6,28 @@
  */
 class NativeModule
 {
-    constructor(moduleName:string);
-    get(name:string):NativeFunction|null;
+    /**
+     * get NativeModule by name
+     * wrapper of GetModuleHandleW
+     * @param name return exe module if null 
+     */
+    get(name:string|null):NativeFunction;
+
+    /**
+     * load NativeModule by name
+     * wrapper of LoadLibraryW
+     */
+    load(name:string):NativeFunction;
 }
 
 ```
 * Example
 ```ts
 import { NativeModule } from "bdsx/native";
-const kernel32 = new NativeModule("Kernel32.dll");
-const user32 = new NativeModule("User32.dll");
-const GetConsoleWindow = kernel32.get("GetConsoleWindow");
-const SetWindowText = user32.get("SetWindowTextW");
-const wnd = GetConsoleWindow!();
+const kernel32 = NativeModule.get("Kernel32.dll");
+const user32 = NativeModule.load("User32.dll");
+const GetConsoleWindow = kernel32.getFunction('GetConsoleWindow', VoidPointer);
+const SetWindowText = user32.getFunction('SetWindowTextW', RawTypeId.Void, null, VoidPointer, RawTypeId.StringUtf16);
+const wnd = GetConsoleWindow();
 SetWindowText!(wnd, "BDSX Window!!!");
 ```
