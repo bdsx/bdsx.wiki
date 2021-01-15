@@ -6,11 +6,34 @@ this class is a kind of EventTarget with just one event
  * T: function that returns value or void
  */
 interface CapsuledEvent<T> {
-    isEmpty(): boolean;
-    on(listener: T): void;
-    onBefore(listener: T, needle: T): void;
-    onAfter(listener: T, needle: T): void;
-    remove(listener: T): boolean;
+    /**
+     * return true if there are no connected listeners
+     */
+    isEmpty():boolean;
+    /**
+     * add listener
+     */
+    on(listener:T):void;
+    /**
+     * add listener at first
+     */
+    onFirst(listener:T):void;
+    /**
+     * add listener at last
+     */
+    onLast(listener:T):void;
+    /**
+     * add listener before needle
+     */
+    onBefore(listener:T, needle:T):void;
+    /**
+     * add listener after needle
+     */
+    onAfter(listener:T, needle:T):void;
+    /**
+     * remove added listener
+     */
+    remove(listener:T):boolean;
 }
 ```
 
