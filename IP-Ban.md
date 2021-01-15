@@ -4,7 +4,6 @@ bdsx will skip all packets at receiving before reaching BDS. so clients cannot r
 ```ts
 
 import { ipfilter } from 'bdsx';
-// const { ipfilter } = require('bdsx'); // js
 
 ipfilter.add('11.22.33.44'); // ban
 ipfilter.add('11.22.33.44', 10*60); // 10min ban
