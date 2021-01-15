@@ -1,3 +1,4 @@
+in bdsx, Packet classes are the wrapper of C++ class.  
 In the low-level program, The whole is an array of bytes.  
 C++ packets are also an array of bytes.  
 the best way to dig it up. need to reverse it from the program.  
@@ -16,36 +17,9 @@ Packets have common fields under 0x28 bytes. no need to touch them.
 | 0x20~0x22 | uint16_t               | (unknown)     |
 | 0x22~0x28 | ???                    | dummy for alignment |
 
-### TransferPacket
-
-| Offset    | Type                   | Description   |
-|-----------|------------------------|---------------|
-| 0x28~0x48 | std::string            | address       |
-| 0x48~0x50 | uint16_t               | port number   |
-
-### DisconnectPacket
-
-| Offset    | Type                   | Description   |
-|-----------|------------------------|---------------|
-| 0x28~0x30 | ???                    |               |
-| 0x30~0x50 | std::string            | message       |
-
-### ModalFormRequestPacket
-
-| Offset    | Type                   | Description   |
-|-----------|------------------------|---------------|
-| 0x28~0x2c | uint32_t               | form Id         |
-| 0x2c~0x30 | ???                    | dummy for alignment |
-| 0x30~0x50 | std::string            | form content (as json)         |
-
-### ChangeDimensionPacket
-
-| Offset    | Type                   | Description   |
-|-----------|------------------------|---------------|
-| 0x28~0x2c | uint32_t               | dimension Id  |
-| 0x2c~0x30 | float                  | x?            |
-| 0x30~0x34 | float                  | y?            |
-| 0x34~0x38 | float                  | z?            |
-| 0x38~0x39 | bool                   | respawn       |
+### Packets
+after bdsx 2.0. C++ class can be defined as a JS class.  
+but almost packets are unknown.  
+[https://github.com/karikera/bdsx/blob/2.0/bdsx/bds/packets.ts](https://github.com/karikera/bdsx/blob/2.0/bdsx/bds/packets.ts)
 
 
