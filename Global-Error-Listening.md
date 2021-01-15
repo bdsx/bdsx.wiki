@@ -1,4 +1,4 @@
-## setOnErrorListener
+## Reference
 ```ts
 namespace bedrockServer
 {
