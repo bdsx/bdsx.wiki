@@ -9,9 +9,9 @@ It provides access methods on the static address.
 It's the same class as StaticPointer. `StaticPointer === PrivatePointer` is true.  
 but methods of PrivatePointer are defined as protected  
 ### AllocatedPointer
-It will allocate memory itself. 
-optimized than `malloc`. 
-no need to call `free`, memory is allocated at once with the wrapper class.
+It will allocate memory itself.  
+optimized than `malloc`.  
+no need to call `free`, memory is allocated at once with the wrapper class.  
 ### NativePointer
 Movable(Other pointers have the static address)  
 It has similar methods with PMMP's BinaryStream.  
