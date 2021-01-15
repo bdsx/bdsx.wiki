@@ -13,6 +13,7 @@ It will allocate memory itself.
 optimized than `malloc`. 
 no need to call `free`, memory is allocated at once with the wrapper class.
 ### NativePointer
-Movable(Other pointers don't change address itself)  
-It has similar methods with PMMP's BinaryStream  
+Movable(Other pointers have the static address)  
+It has similar methods with PMMP's BinaryStream.  
+but there is no overflow check. You can read it over and over. till occurring access violation.  
 [PMMP's-BinaryStream-vs-bdsx's-NativePointer](https://github.com/karikera/bdsx/wiki/PMMP's-BinaryStream-vs-bdsx's-NativePointer)
