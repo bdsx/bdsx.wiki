@@ -1,1 +1,0 @@
-The page is merged with [[Packet Event]](https://github.com/karikera/bdsx/wiki/Packet-Event#parse-packets)
