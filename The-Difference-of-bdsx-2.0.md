@@ -5,5 +5,5 @@
 * It's possible to get identity and titleId from LoginPacket
 * node.js is launched earlier than BDS. and launches BDS with the JS function.
 * without launch BDS. It's pure node.js with chakra-core.  bedrock_server.exe works like node.exe
-* bdsx will install BDS to internal project directory
+* bdsx will install BDS to the internal project directory
 * Some deprecated APIs are deleted (fs of bdsx, MariaDB class, NativeFile class, ...)
