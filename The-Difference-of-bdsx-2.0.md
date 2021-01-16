@@ -1,4 +1,3 @@
-# The Difference of bdsx 2.0
 * bdsx is no more the npm module. It's provided as the git project
 * Almost things are script-based
 * Provided as TypeScript with the custom bundler
