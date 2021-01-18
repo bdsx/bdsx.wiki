@@ -1,5 +1,5 @@
 ### Errored at `createScript` / Language problem
-ChakraEngine does not support almost of ES2020. Maybe you need to use lower version of the package.  
+ChakraEngine does not support almost of ES2020. You should use the lower version of the package.  
 ChakraCore cannot support ES2020 
 features and some npm modules use them.  
 You need to install a previous version for those modules.  
