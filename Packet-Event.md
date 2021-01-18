@@ -7,7 +7,7 @@ Receiving packet listener
 * `netevent.after`- listen C++ instance packet. it's the listener after processing. third phase.
 
 Sending packet listener
-* `netevent.send`(broken)
+* `netevent.send` - listen c++ instance packet. it's the listener before sending. not cancelable yet
 
 packet listeners use [NativePointer](https://github.com/karikera/bdsx/wiki/NativePointer) to access the native buffer.
 
