@@ -3,8 +3,8 @@ ChakraEngine does not support almost of ES2020. You should use the lower version
 ChakraCore cannot support ES2020 
 features and some npm modules use them.  
 You need to install a previous version for those modules.  
-### Errored with `A dynamic link library (DLL) initialization routine failed.` # native module problem.  
-bdsx uses node-chakracore. and it cannot run the native module for the original node.js. If you want to use it, you need to rebuild that module with chakra-node.
+### Errored with `A dynamic link library (DLL) initialization routine failed.` / native module problem.  
+bdsx uses node-chakracore. and it cannot run native modules for the original node.js. If you want to use it, you need to rebuild that module with chakra-node.
 
 ## Modules that have problems.
 * discord.js, after 12.x - use [discord.js@11.x](https://discord.js.org/#/docs/main/v11/general/welcome), 12.x uses regexp-lookbehind-assertion, ChakraCore does not support it yet(https://github.com/microsoft/ChakraCore/issues/3448)
