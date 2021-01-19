@@ -9,3 +9,4 @@
 * Some deprecated APIs are deleted (fs of bdsx, MariaDB class, NativeFile class, ...)
 * Send terminal commands directly through stdin with
 bedrockServer.executeCommandOnConsole
+* Precise timer. Previous timers are called per update. but now called at the actual time.
