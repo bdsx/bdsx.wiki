@@ -1,6 +1,7 @@
 Written by: Hanprogramer
 
-Disclaimer: this wiki page is a tutorial for a almost complete beginner on networking like me.
+Disclaimer: this wiki page is a tutorial for beginner on networking like me.
+Before reading: [Packet Event wiki](https://github.com/karikera/bdsx/wiki/Packet-Event)
 
 What are packets?
 Packets are data that is received and send by and from the server and/or clients.
@@ -38,4 +39,17 @@ function sendMessage(message: string, network: NetworkIdentifier):void
     tp.message = message;
     nethook.sendPacket(network, tp);
 }
+```
+
+Below is an example of the inner structure of a TextPacket:
+```
+export class TextPacket extends Packet
+{
+    name:string;
+    message:string;
+}
+TextPacket.abstract({
+    name: [CxxString, 0x30],
+    message: [CxxString, 0x50],
+});
 ```
