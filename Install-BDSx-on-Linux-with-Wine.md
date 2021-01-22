@@ -80,26 +80,20 @@ To download BDSx, we need to first decide where we want to have the BDSx directo
 
 5. Once the BDS and BDSx Core has downloaded and installed, BDS should start and load the server. If this has started we need to shutdown the server.
 
-    ```
-    $ stop
-    ```
-    OR
-    ```
-    [Ctrl+C]
-    ```
+    `$ stop` OR `[Ctrl+C]`
 
 #### Wine Setup
 
-Assuming we have the **required** software packages installed, we will need to configure Wine to run the BDS executable *bedrock_server.exe*.
+Assuming we have the **required** software packages installed, we will need to configure Wine to run the BDS executable *bedrock_server.exe* .
 
-a. If the version of Wine is 4.x upto 5.x, then we have to config Wine to operate similar to Windows 7.
+* If the version of Wine is 4.x upto 5.x, then we have to config Wine to operate similar to Windows 7.
 
-    ```
-    {bdsxdir}/bdsx: $ winecfg
-    ```
+```
+{bdsxdir}/bdsx: $ winecfg
+```
 
-    Once we have ran this command a window should pop up. 
+Once we have ran this command a window should pop up. 
 
 ![winecfg Popup](https://www.linuxbabe.com/wp-content/uploads/2019/05/wine-configuration-winecfg.png)
 
-https://upload.wikimedia.org/wikipedia/commons/0/08/Winecfg_5.2.png
+We need to make sure the Windows Version is set to `Windows 7`. Once this is set we can close the window.
