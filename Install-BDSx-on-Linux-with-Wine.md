@@ -78,6 +78,13 @@ To download BDSx, we need to first decide where we want to have the BDSx directo
 
     We should be asked if we accept the EULA for Minecraft BDS. Press `Y`.
 
+    ```
+    BDS Version: 1.16.201.02
+    Minecraft End User License Agreement: https://account.mojang.com/terms
+    Privacy Policy: https://go.microsoft.com/fwlink/?LinkId=521839
+    Would you like to agree it?(Y/n) 
+    ```
+
 5. Once the BDS and BDSx Core has downloaded and installed, BDS should start and load the server. If this has started we need to shutdown the server.
 
     `$ stop` OR `[Ctrl+C]`
