@@ -20,6 +20,6 @@ Packets have common fields under 0x28 bytes. no need to touch them.
 ### Packets
 after bdsx 2.0. C++ class can be defined as a JS class.  
 but almost packets are unknown.  
-[https://github.com/karikera/bdsx/blob/2.0/bdsx/bds/packets.ts](https://github.com/karikera/bdsx/blob/2.0/bdsx/bds/packets.ts)
+[https://github.com/bdsx/bdsx/tree/master/bdsx/bds/packets.ts](https://github.com/bdsx/bdsx/tree/master/bdsx/bds/packets.ts)
 
 
