@@ -101,6 +101,20 @@ Assuming we have the **required** software packages installed, we will need to c
 
 Once we have ran this command a window should pop up. 
 
-![winecfg Popup](https://www.linuxbabe.com/wp-content/uploads/2019/05/wine-configuration-winecfg.png)
+![winecfg Popup](https://www.linuxbabe.com/wp-content/uploads/2019/05/wine-configuration-winecfg.png) *Figure 1*
 
 We need to make sure the Windows Version is set to `Windows 7`. Once this is set we can close the window.
+
+* If the version of Wine is 6.x and upwards then we can take advantage of Windows 10's DLLs as these are what Minecraft BDS was compiled to use initially.
+
+```
+{bdsxdir}/bdsx: $ winecfg
+```
+
+Again we should see a window similar to the above image *Figure 1*, but we need to make sure the Windows Version is set to Windows 10.
+
+#### We are done.
+
+Just like the sub-heading states we are now done. All that is left to do is for us to configure the `server.properties` and get our server running for our friends to join.
+
+### Good Look!
