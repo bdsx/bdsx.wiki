@@ -1,4 +1,4 @@
-in bdsx, Packet classes are the wrapper of C++ class.  
+in bdsx, Packet classes are the wrapper of C++ classes.  
 In the low-level program, The whole is an array of bytes.  
 C++ packets are also an array of bytes.  
 the best way to dig it up. need to reverse it from the program.  
