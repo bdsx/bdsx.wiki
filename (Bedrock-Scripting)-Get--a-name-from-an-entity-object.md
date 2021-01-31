@@ -10,7 +10,3 @@ system.listenForEvent(ReceiveFromMinecraftServer.EntityCreated, ev=>{
     }
 });
 ```
-> This is TypeScript example.  
-> If you want to use it in JavaScript. You need to replace  
-> `ReceiveFromMinecraftServer.EntityCreated` to `"minecraft:entity_created"` and  
-> `MinecraftComponent.Nameable` to `"minecraft:nameable"`  
