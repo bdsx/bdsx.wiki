@@ -14,4 +14,3 @@ function dumpInventory(entity:IEntity)
     }
 }
 ```
-* This is a TypeScript example. If you want to use it on JavaScript, You need to change `MinecraftComponent.InventoryContainer` to "minecraft:inventory_container" and remove type annotations.
