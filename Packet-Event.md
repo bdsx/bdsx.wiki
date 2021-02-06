@@ -73,10 +73,10 @@ https://github.com/karikera/bdsx/wiki/Structure-of-Cxx-packets
 ```ts
 import { netevent, PacketId } from 'bdsx';
 
-netevent.before(PacketId.Text).on((ptr, networkIdentifier)=>{ // TextPacket
+netevent.before(PacketId.Text).on((packet, networkIdentifier)=>{ // TextPacket
 // getCxxString can read the C++ std::string as the javascript string
-    const name = ptr.getCxxString(0x30);
-    const message = ptr.getCxxString(0x50);
+    const name = packet.name;
+    const message = packet.message;
     console.log(name+': '+message);
 });
 ```
