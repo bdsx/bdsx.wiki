@@ -1,5 +1,5 @@
 Some events are cancelable.  
-If you return `CANCEL` object on event, It will canceled.
+If you return `CANCEL` object on event, It will be canceled.
 ```ts
 import { chat, CANCEL, netevent, PacketId } from "bdsx";
 chat.on(ev=>{
