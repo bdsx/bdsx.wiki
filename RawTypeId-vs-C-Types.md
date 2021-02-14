@@ -14,7 +14,7 @@ It's for the interaction with native functions
 | RawTypeId.Boolean      | bool                            | boolean                                     |                                              |
 | RawTypeId.JsValueRef   | JsValueRef                      | any                                         | JS value handle for chakra-core              |
 | RawTypeId.Void         | void                            | void                                        | only for return type                         |
-> All pointer classes are pass-able as RawTypeId.  
+> All pointer classes are pass-able as RawTypeId.
 > C/C++ passes the structure or class as pointers if the type size is over 8 bytes.  
 > if it's less or equal to 8 bytes. it's stored as one 64bit value.
 
