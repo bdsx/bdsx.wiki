@@ -21,9 +21,9 @@ It's for the interaction with native functions
 # call with std::string
 std::string is a class and it's needed to allocate.  
 ```ts
-const a = new CxxStringWrapper(true); // allocate memory for std::string
-a.construct(); // call the constructor of std::string
-a.value = 'text'; // assign
-kind_of_native_function(a);
-a.destruct(); // call the destructor of std::string
+const str = new CxxStringWrapper(true); // allocate memory for std::string
+str.construct(); // call the constructor of std::string
+str.value = 'text'; // assign
+kind_of_native_function(str);
+str.destruct(); // call the destructor of std::string
 ```
