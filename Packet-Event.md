@@ -12,19 +12,6 @@ Sending packet listener
 
 packet listeners use [NativePointer](https://github.com/karikera/bdsx/wiki/NativePointer) to access the native buffer.
 
-### namespace netevent
-```ts
-enum PacketId {}
-/**
-* There is a few documents, https://github.com/karikera/bdsx/wiki/Structure-of-Cxx-packets
-*/
-function before<ID extends PacketId>(id:ID):CapsuledEvent<BeforeListener<ID>>;
-/**
-* There is a few documents, https://github.com/karikera/bdsx/wiki/Structure-of-Cxx-packets
-*/
-function after<ID extends PacketId>(id:ID):CapsuledEvent<AfterListener<ID>>;
-const close:CapsuledEvent<(networkIdentifier:NetworkIdentifier)=>void>;
-```
 ### Example
 ```ts
 
