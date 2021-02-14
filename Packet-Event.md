@@ -15,14 +15,14 @@ packet listeners use [NativePointer](https://github.com/karikera/bdsx/wiki/Nativ
 ### Example
 ```ts
 
-import { netevent, PacketId } from "bdsx";
-netevent.raw(PacketId.Login).on((ptr, size)=>{
+import { netevent, MinecraftPacketIds } from "bdsx";
+netevent.raw(MinecraftPacketIds.Login).on((ptr, size)=>{
     // Serialized packet buffer, Cancelable
 });
-netevent.before(PacketId.Login).on(ptr=>{
+netevent.before(MinecraftPacketIds.Login).on(ptr=>{
     // C++ class packet, Cancelable
 });
-netevent.after(PacketId.Login).on((ptr, networkIdentifier) => {
+netevent.after(MinecraftPacketIds.Login).on((ptr, networkIdentifier) => {
     // C++ class packet, Non-Cancelable(It's already executed)
     const ip = networkIdentifier.getAddress();
     const loginInfo = netevent.readLoginPacket(ptr);
@@ -40,9 +40,9 @@ Stream readers comparation: [https://github.com/karikera/bdsx/wiki/PMMP's-Binary
 ### Example
 ```ts
 // This example is rough, I will fix it soon
-import { netevent, PacketId } from 'bdsx';
+import { netevent, MinecraftPacketIds} from 'bdsx';
 
-netevent.raw(PacketId.Text).on((ptr, size, networkIdentifier)=>{
+netevent.raw(MinecraftPacketIds.Text).on((ptr, size, networkIdentifier)=>{
     ptr.move(1); // the first byte is the packet id
     console.log(ptr.readUint8()); // type
     console.log(ptr.readUint8()); // needsTranslation 
@@ -59,9 +59,9 @@ There are few documents about C++ packet structure. Maybe you should discover it
 https://github.com/karikera/bdsx/wiki/Structure-of-Cxx-packets  
 ### Example
 ```ts
-import { netevent, PacketId } from 'bdsx';
+import { netevent, MinecraftPacketIds} from 'bdsx';
 
-netevent.before(PacketId.Text).on((packet, networkIdentifier)=>{ // TextPacket
+netevent.before(MinecraftPacketIds.Text).on((packet, networkIdentifier)=>{ // TextPacket
 // getCxxString can read the C++ std::string as the javascript string
     const name = packet.name;
     const message = packet.message;
