@@ -5,12 +5,12 @@ It's helpful. When parsing raw packets.
 
 | function         |       PMMP       |    bdsx    |   |
 |------------------|------------------|------------|---|
-| 1 byte / boolean | getBool           | ❌        | use readUint8 instead |
+| 1 byte / boolean | getBool           | readBoolean | |
 | 1 byte / signed   | ❌              | readInt8    | |
 | 1 byte / unsigned | getByte          | readUint8  | |
 | 2 bytes / signed  | getSignedLShort  | readInt16  | |
 | 2 bytes / unsigned| getLShort        | readUint16 | |
-| 4 bytes / signed  | ❌              | readInt32   | |
+| 4 bytes / signed  | getInt           | readInt32   | |
 | 4 bytes / unsigned | getLInt         | readUint32 | | 
 | 8 bytes / signed   | ❌             | ❌         | |
 | 8 bytes / unsigned | getLLong        | ❌         | JS does not support 64bits integer, use readBin(4) instead |
