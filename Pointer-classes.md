@@ -2,7 +2,8 @@
 VoidPointer - No access methods.
 ├ StaticPointer - Has access methods.
 │ ├ MantleClass - Has access methods. Has define/abstract.
-│ └ NativePointer - Has access methods. Has reading/writing methods. the movable pointer.
+│ ├ NativePointer - Has access methods. Has reading/writing methods. the movable pointer.
+│ └ AllocatedPointer - Has access methods. Allocated itself with the size.
 └ PrivatePointer - Has access methods but protected. (the same class with StaticPointer actually)
 　 └ NativeClass - Has access methods but protected. Has define/abstract. (the same class with MantleClass actually)
 ```
