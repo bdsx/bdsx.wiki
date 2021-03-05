@@ -1,3 +1,12 @@
+```
+VoidPointer - No access methods.
+├ StaticPointer - Has access methods.
+│ ├ MantleClass - Has access methods. Has define/abstract.
+│ └ NativePointer - Has access methods. Has reading/writing methods. the movable pointer.
+└ PrivatePointer - Has access methods but protected. (the same class with StaticPointer actually)
+　 └ NativeClass - Has access methods but protected. Has define/abstract. (the same class with MantleClass actually)
+```
+
 Pointer classes are the wrapper of real C/C++ pointer.  
 Pointers are can access any address of memory. so it's unsafe functions.  
 ### VoidPointer - The root class of all pointer
