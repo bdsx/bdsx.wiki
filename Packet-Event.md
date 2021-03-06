@@ -2,30 +2,33 @@
 There are four listeners for packets.
 
 Receiving packet listener
-* `netevent.raw` - listen serialized packet streams. first phase
-* `netevent.before` - listen C++ instance packet. it's the listener before processing. there are a few documents. second phase.
-* `netevent.after`- listen C++ instance packet. it's the listener after processing. third phase.
+* `nethook.raw` - listen serialized packet streams. first phase
+* `nethook.before` - listen C++ instance packet. it's the listener before processing. there are a few documents. second phase.
+* `nethook.after`- listen C++ instance packet. it's the listener after processing. third phase.
 
 Sending packet listener
-* `netevent.send` - listen c++ instance packet. not cancelable yet
-* `netevent.sendRaw` - listen serialized packet streams. not cancelable yet
+* `nethook.send` - listen c++ instance packet. not cancelable yet
+* `nethook.sendRaw` - listen serialized packet streams. not cancelable yet
 
 packet listeners use [NativePointer](https://github.com/karikera/bdsx/wiki/NativePointer) to access the native buffer.
 
 ### Example
 ```ts
 
-import { netevent, MinecraftPacketIds } from "bdsx";
-netevent.raw(MinecraftPacketIds.Login).on((ptr, size)=>{
+import { nethook, MinecraftPacketIds } from "bdsx";
+
+nethook.raw(MinecraftPacketIds.Login).on((ptr, size) => {
     // Serialized packet buffer, Cancelable
 });
-netevent.before(MinecraftPacketIds.Login).on(ptr=>{
+
+nethook.before(MinecraftPacketIds.Login).on(ptr => {
     // C++ class packet, Cancelable
 });
-netevent.after(MinecraftPacketIds.Login).on((ptr, networkIdentifier) => {
-    // C++ class packet, Non-Cancelable(It's already executed)
+
+nethook.after(MinecraftPacketIds.Login).on((ptr, networkIdentifier) => {
+    // C++ class packet, Non-Cancelable (It's already executed)
     const ip = networkIdentifier.getAddress();
-    const loginInfo = netevent.readLoginPacket(ptr);
+    const loginInfo = nethook.readLoginPacket(ptr);
     console.log(`${loginInfo.id}> IP=${ip}, XUID=${loginInfo.xuid}`);
 });
 
@@ -40,9 +43,9 @@ Stream readers comparation: [https://github.com/karikera/bdsx/wiki/PMMP's-Binary
 ### Example
 ```ts
 // This example is rough, I will fix it soon
-import { netevent, MinecraftPacketIds} from 'bdsx';
+import { nethook, MinecraftPacketIds} from 'bdsx';
 
-netevent.raw(MinecraftPacketIds.Text).on((ptr, size, networkIdentifier)=>{
+nethook.raw(MinecraftPacketIds.Text).on((ptr, size, networkIdentifier)=>{
     ptr.move(1); // the first byte is the packet id
     console.log(ptr.readUint8()); // type
     console.log(ptr.readUint8()); // needsTranslation 
@@ -59,9 +62,9 @@ There are few documents about C++ packet structure. Maybe you should discover it
 https://github.com/karikera/bdsx/wiki/Structure-of-Cxx-packets  
 ### Example
 ```ts
-import { netevent, MinecraftPacketIds} from 'bdsx';
+import { nethook, MinecraftPacketIds} from 'bdsx';
 
-netevent.before(MinecraftPacketIds.Text).on((packet, networkIdentifier)=>{ // TextPacket
+nethook.before(MinecraftPacketIds.Text).on((packet, networkIdentifier)=>{ // TextPacket
 // getCxxString can read the C++ std::string as the javascript string
     const name = packet.name;
     const message = packet.message;
