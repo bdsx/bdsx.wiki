@@ -10,6 +10,9 @@ let i = 0;
 const motd = ["Hello", "world", "bye"];
 setInterval(() => {
     serverInstance.minecraft.something.shandler.setMotd(motd[i]);
-    i++
+    i++;
+    if (i === motd.length -1) {
+        i = 0;
+    }
 });
 ```
