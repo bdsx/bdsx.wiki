@@ -32,12 +32,12 @@ nethook.raw(PacketId.CraftingEvent).on((ptr, size, ni)=>{
 To send packets:
 To send packets, you'll need a `NetworkIdentifier` and make a packet to send. Then send it from `nethook.sendPacket(NetworkIdentifier, Packet)`. There's a lot of packets type available.
 ```ts
-function sendMessage(message: string, network: NetworkIdentifier):void
+function sendMessage(message: string, netid: NetworkIdentifier):void
 {
     var tp: TextPacket = TextPacket.create();
     tp.name = "Server";
     tp.message = message;
-    nethook.sendPacket(network, tp);
+    netid.sendPacket(network, tp);
 }
 ```
 
