@@ -4,7 +4,9 @@ C++ packets are also an array of bytes.
 the best way to dig it up. need to reverse it from the program.  
 
 ### Common fields of packets
-Packets have common fields under 0x28 bytes. no need to touch them.
+Packets have common fields under 0x30 bytes. no need to touch them.
+
+> These offsets are before 1.16.210.05
 
 | Offset    | Type                   | Description   |
 |-----------|------------------------|---------------|
