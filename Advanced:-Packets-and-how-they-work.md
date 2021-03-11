@@ -49,7 +49,7 @@ export class TextPacket extends Packet
     message:string;
 }
 TextPacket.abstract({
-    name: [CxxString, 0x30],
-    message: [CxxString, 0x50],
+    name: [CxxString, 0x38],
+    message: [CxxString, 0x58],
 });
 ```
