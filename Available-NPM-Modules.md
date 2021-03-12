@@ -1,8 +1,5 @@
 ### Errored at `createScript` / Language problem
 ChakraEngine does not support almost of ES2020. You should use the lower version of the package.  
-ChakraCore cannot support ES2020 
-features and some npm modules use them.  
-You need to install a previous version for those modules.  
 ### Errored with `A dynamic link library (DLL) initialization routine failed.` / native module problem.  
 bdsx uses node-chakracore. and it cannot run native modules for the original node.js. If you want to use it, you need to rebuild that module with chakra-node.
 
