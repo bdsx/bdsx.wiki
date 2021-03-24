@@ -16,4 +16,9 @@ command.hook.on((cmd, origin)=>{
 ```
 
 ### Register commands to the command list  
-BDSX can't register commands yet.
+```ts
+import { CommandRawText } from "bdsx/bds/command";
+command.register('echo', 'repeat text').overload((param, origin, output)=>{
+    console.log(param.rawtext.text);
+}, { rawtext:CommandRawText });
+```
