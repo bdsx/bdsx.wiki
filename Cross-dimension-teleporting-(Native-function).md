@@ -15,11 +15,11 @@ import { Vec3 } from "bdsx/bds/blockpos";
 // Open PDB and look for teleport function
 pdb.setOptions(SYMOPT_UNDNAME);
 const hacker = ProcHacker.load("../pdbcache.ini", [
-    "TeleportCommand::teleport"
+    "Player::teleportTo"
 ]);
 pdb.setOptions(0);
 pdb.close();
-const func = hacker.js("TeleportCommand::teleport", RawTypeId.Void, null, Actor, Vec3, Vec3, RawTypeId.Int32);
+const func = hacker.js("Player::teleportTo", RawTypeId.Void, null, Actor, Vec3, Vec3, RawTypeId.Int32);
 
 // Teleport function
 function teleport(actor: Actor, targetPos: VectorXYZ, dimensionId: DimensionId = DimensionId.Overworld): void {
