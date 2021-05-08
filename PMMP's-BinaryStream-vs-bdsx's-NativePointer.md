@@ -28,6 +28,7 @@ It's helpful. When parsing raw packets.
 | 1-10 bytes / unsigned | getUnsignedVarLong | ❌ | JS does not support 64bits integer, use readVarBin() instead |
 | 1-10 bytes / entityid | getEntityUniqueId  | ❌    | use readVarBin() instead |
 | 1-∞ bytes / binary-2 | ❌                 | readVarBin | it reads as number |
-| 3-15 bytes / mixed   | getBlockPosition  | ❌          | x:varInt / y:varUint / z:varInt |
+| 3-15 bytes / mixed   | getBlockPosition  | ❌          | x: varInt / y: varUint / z: varInt |
+| 12 bytes / Vec3   | getVector3  | ❌          | x: float32_t / y: float32_t / z: float32_t |
 * binary-2 - Javascript uses UTF-16 string, so bdsx puts two bytes to one character for optimizing.
 * bdsx functions are based on little-endian
