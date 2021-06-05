@@ -15,7 +15,7 @@ function getScore(targetName: string, objectives: string, handler = (result: any
 };
 
 
-getScore("steve", "test" test=> {
+getScore("steve", "test", test=> {
     console.log(test);
 });
 ```
