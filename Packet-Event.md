@@ -66,7 +66,6 @@ import { MinecraftPacketIds} from 'bdsx';
 import { events } from "bdsx/event";
 
 events.packetBefore(MinecraftPacketIds.Text).on((packet, networkIdentifier)=>{ // TextPacket
-// getCxxString can read the C++ std::string as the javascript string
     const name = packet.name;
     const message = packet.message;
     console.log(name+': '+message);
