@@ -45,7 +45,7 @@ Stream readers comparation: [https://github.com/karikera/bdsx/wiki/PMMP's-Binary
 // This example is rough, I will fix it soon
 import { nethook, MinecraftPacketIds} from 'bdsx';
 
-nethook.raw(MinecraftPacketIds.Text).on((ptr, size, networkIdentifier)=>{
+events.packetSendRaw(MinecraftPacketIds.Text).on((ptr, size, networkIdentifier)=>{
     ptr.move(1); // the first byte is the packet id
     console.log(ptr.readUint8()); // type
     console.log(ptr.readUint8()); // needsTranslation 
@@ -64,7 +64,7 @@ https://github.com/karikera/bdsx/wiki/Structure-of-Cxx-packets
 ```ts
 import { nethook, MinecraftPacketIds} from 'bdsx';
 
-nethook.before(MinecraftPacketIds.Text).on((packet, networkIdentifier)=>{ // TextPacket
+events.packetBefore(MinecraftPacketIds.Text).on((packet, networkIdentifier)=>{ // TextPacket
 // getCxxString can read the C++ std::string as the javascript string
     const name = packet.name;
     const message = packet.message;
