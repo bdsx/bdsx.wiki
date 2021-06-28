@@ -1,18 +1,18 @@
 Written by: Hanprogramer
 
-Disclaimer: this wiki page is a tutorial for beginner on networking like me.
+Disclaimer: This wiki page is a tutorial for beginners on networking like me.
 Before reading: [Packet Event wiki](https://github.com/karikera/bdsx/wiki/Packet-Event)
 
 What are packets?
 Packets are data that is received and send by and from the server and/or clients.
 
 How are packets stored?
-Packets composed of pointers, which point to a place(address) in your computer's memory. They are stored in a hex value. There's many tools online to convert hexadecimal to regular numbers(decimal). Other than that, a hexadecimal value can store more than one value.
+Packets are composed of pointers, which point to a place(address) in your computer's memory. They are stored in a hex value. There are many tools online to convert hexadecimal to regular numbers(decimal). Other than that, a hexadecimal value can store more than one value.
 
 Below is an example of parsing a raw event CraftingEvent. Below we can see the usage of pointer(`ptr`).
 ```ts
 // referenced from https://github.com/pmmp/PocketMine-MP/blob/stable/src/pocketmine/network/mcpe/protocol/CraftingEventPacket.php
-nethook.raw(PacketId.CraftingEvent).on((ptr, size, ni)=>{
+events.packetRaw(PacketId.CraftingEvent).on((ptr, size, ni)=>{
     console.log(`Packet Id: ${ptr.readUint8()}`);
     
     const windowId = ptr.readUint8();
@@ -30,7 +30,7 @@ nethook.raw(PacketId.CraftingEvent).on((ptr, size, ni)=>{
 ```
 
 To send packets:
-To send packets, you'll need a `NetworkIdentifier` and make a packet to send. Then send it from `nethook.sendPacket(NetworkIdentifier, Packet)`. There's a lot of packets type available.
+To send packets, you'll need a `NetworkIdentifier` and make a packet to send. Then send it from `Packet.sendTo(NetworkIdentifier)`. There's a lot of packets type available.
 ```ts
 function sendMessage(message: string, netid: NetworkIdentifier):void
 {
