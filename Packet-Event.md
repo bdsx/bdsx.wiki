@@ -2,34 +2,36 @@
 There are four listeners for packets.
 
 Receiving packet listener
-* `nethook.raw` - listen serialized packet streams. first phase
-* `nethook.before` - listen C++ instance packet. it's the listener before processing. there are a few documents. second phase.
-* `nethook.after`- listen C++ instance packet. it's the listener after processing. third phase.
+* `events.packetRaw` - listen serialized packet streams. first phase
+* `events.packetBefore` - listen C++ instance packet. it's the listener before processing. there are a few documents. second phase.
+* `events.packetAfter`- listen C++ instance packet. it's the listener after processing. third phase.
 
 Sending packet listener
-* `nethook.send` - listen c++ instance packet. not cancelable yet
-* `nethook.sendRaw` - listen serialized packet streams. not cancelable yet
+* `events.packetSend` - listen c++ instance packet. not cancelable yet
+* `events.packetSendRaw` - listen serialized packet streams. not cancelable yet
 
 packet listeners use [NativePointer](https://github.com/karikera/bdsx/wiki/NativePointer) to access the native buffer.
 
 ### Example
 ```ts
 
-import { nethook, MinecraftPacketIds } from "bdsx";
+import { MinecraftPacketIds } from "bdsx/bds/packetids";
+import { events } from "bdsx/event";
 
-nethook.raw(MinecraftPacketIds.Login).on((ptr, size) => {
+events.packetRaw(MinecraftPacketIds.Login).on((ptr, size) => {
     // Serialized packet buffer, Cancelable
 });
 
-nethook.before(MinecraftPacketIds.Login).on(ptr => {
+events.packetBefore(MinecraftPacketIds.Login).on(ptr => {
     // C++ class packet, Cancelable
 });
 
-nethook.after(MinecraftPacketIds.Login).on((ptr, networkIdentifier) => {
+events.packetAfter(MinecraftPacketIds.Login).on((ptr, networkIdentifier) => {
     // C++ class packet, Non-Cancelable (It's already executed)
     const ip = networkIdentifier.getAddress();
-    const loginInfo = nethook.readLoginPacket(ptr);
-    console.log(`${loginInfo.id}> IP=${ip}, XUID=${loginInfo.xuid}`);
+    const cert = ptr.connreq?.cert;
+    if (cert === null) return;
+    console.log(`${cert.getId()}> IP=${ip}, XUID=${cert.getXuid()}`);
 });
 
 ```
