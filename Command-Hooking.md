@@ -1,9 +1,19 @@
+
+### Register commands
 ```ts
-import { command } from "bdsx";
-command.hook.on((cmd, origin)=>{
+import { CommandRawText } from "bdsx/bds/command";
+command.register('echo', 'repeat text').overload((param, origin, output)=>{
+    console.log(param.rawtext.text);
+}, { rawtext:CommandRawText });
+```
+
+### Hook direct
+```ts
+import { events } from "bdsx/event";
+events.command.on((cmd, origin, ctx)=>{
     switch (cmd) {
     case '/whoami':
-        if (origin === "Server") {
+        if (ctx.origin.isServerCommandOrigin()) {
             console.log('You are the server console');
         } else {
             console.log('You are '+origin);  
@@ -13,12 +23,4 @@ command.hook.on((cmd, origin)=>{
 	}
     return 0; // suppress the command, It will mute 'Unknown command' message.
 });
-```
-
-### Register commands to the command list  
-```ts
-import { CommandRawText } from "bdsx/bds/command";
-command.register('echo', 'repeat text').overload((param, origin, output)=>{
-    console.log(param.rawtext.text);
-}, { rawtext:CommandRawText });
 ```
