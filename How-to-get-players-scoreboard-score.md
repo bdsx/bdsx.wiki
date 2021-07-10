@@ -1,6 +1,5 @@
-This is a method using the result value of executeCommand
-
 to bedrock scripting
+- This is a method using the result value of executeCommand
 ```ts
 function getScore(targetName: string, objectives: string, handler = (result: any) => {}) {
     system.executeCommand(`scoreboard players add @a[name="${targetName}",c=1] ${objectives} 0`, result => {
