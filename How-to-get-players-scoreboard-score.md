@@ -1,4 +1,6 @@
 This is a method using the result value of executeCommand
+
+to bedrock scripting
 ```ts
 function getScore(targetName: string, objectives: string, handler = (result: any) => {}) {
     system.executeCommand(`scoreboard players add @a[name="${targetName}",c=1] ${objectives} 0`, result => {
@@ -13,9 +15,16 @@ function getScore(targetName: string, objectives: string, handler = (result: any
     });
     return;
 };
-
-
-getScore("steve", "test", test=> {
-    console.log(test);
-});
 ```
+
+to bdsx
+```ts
+function getScore(target:Actor, objectives:string):null|number{
+    let level = serverInstance.minecraft.getLevel();
+    if (!(level instanceof Level)) return null;
+    let score = level.getScoreboard();
+    let obj = score.getObjective(objectives)!;
+    if (obj === null) return null;
+    let id = score.getPlayerScoreboardId(target);
+    return obj.getPlayerScore(id).value;
+}
