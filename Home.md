@@ -92,12 +92,6 @@ docker run -ti karikera/bdsx
 ***
 
 
-### BDSX Discussions
-https://github.com/bdsx/bdsx/discussions
-
-### Bug Report and Q&A
-https://github.com/bdsx/bdsx/issues
-
 ### Discord for Q&A
 https://discord.gg/pC9XdkC
 
