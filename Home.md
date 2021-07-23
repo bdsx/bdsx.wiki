@@ -28,11 +28,6 @@ events.packetAfter(MinecraftPacketIds.Login).on((ptr, networkIdentifier, packetI
 ```
 
 
-[Command-Hooking](https://github.com/bdsx/bdsx/wiki/Command-Hooking)
-
-[Call-DLL-Directly](https://github.com/bdsx/bdsx/wiki/Call-DLL-Directly)
-
-
 ***
 
 
