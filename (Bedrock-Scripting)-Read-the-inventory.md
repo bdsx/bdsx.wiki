@@ -6,7 +6,7 @@ You can get an entity object from events. and the entity object has an inventory
 function dumpInventory(entity:IEntity)
 {
     const inv = system.getComponent(entity, 'minecraft:inventory_container');
-    if (inv === null) throw Error(`${entity.id} has not inventory`);
+    if (inv === null) throw Error(`${entity.id} has no inventory`);
     console.log(`[${entity.id}'s inventory]`);
     for (const v of inv.data)
     {
