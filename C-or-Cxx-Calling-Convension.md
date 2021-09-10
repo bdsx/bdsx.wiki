@@ -19,3 +19,18 @@ std::string This::hello(int world); // C++
 std::string* hello(This* this, std::string* out, int world); // LowLevel
 ```
 std::string will construct in the function. it does not need to initialize before calling.
+
+### How to use `makefunc.js`
+
+This is all done automatically for you if when using procHacker you supply the options:
+```ts
+class This extends NativeClass {
+  hello(world: number): string {
+    abstract();
+  }
+}
+This.prototype.hello = procHacker.js("This::hello", CxxString, {this:This,structureReturn:true}, int_32t);
+
+const varFromBdsSomewhere: This;
+console.log(varFromBdsSomewhere.hello(5));
+```
