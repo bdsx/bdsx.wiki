@@ -1,7 +1,11 @@
 ```ts
 # rawtext
 
-{ rawtext: command_1.CommandRawText });
+{ rawtext: command_1.CommandRawText }
+
+#command
+
+/aaa <string:>
 
 ## example
 
@@ -13,6 +17,13 @@ command_2.command.register('aaa', 'bdsx command example').overload((param, origi
 ```ts
 
 # optional
+ 
+ { first: nativetype_1.int32_t,
+ second: [nativetype_1.CxxString, true], }
+
+# command
+
+/bbb <string:> <optional:string>
 
 ## example
 
@@ -25,13 +36,64 @@ command_2.command.register('bbb', 'optional param example').overload((param, ori
     first: nativetype_1.int32_t,
     second: [nativetype_1.CxxString, true],
 });
-        console.log(`second: ${param.second}`);
 ```
+
 ```ts
 # empty parameters
+
+ {}
+
+# command
+
+/ccc 
 
 ## example 
 
 command_2.command.register('ccc', 'empty params example').overload((param, origin, output) => {
     console.log(`empty params example> origin=${origin.getName()}`);
 }, {});
+```
+
+```ts
+# relative float
+
+  { x: blockpos_1.RelativeFloat,
+    y: blockpos_1.RelativeFloat,
+    z: blockpos_1.RelativeFloat, }
+
+# command
+/ccc <x> <y> <z>
+
+## example
+command_2.command.register('ddd', 'relative float example').overload((param, origin, output) => {
+    console.log(`relative float example> origin=${origin.getName()}`);
+    console.log(param.x.value, param.x.is_relative);
+    console.log(param.y.value, param.y.is_relative);
+    console.log(param.z.value, param.z.is_relative);
+}, {
+    x: blockpos_1.RelativeFloat,
+    y: blockpos_1.RelativeFloat,
+    z: blockpos_1.RelativeFloat,
+});
+```
+
+```ts
+# boolean
+
+    {
+    b: nativetype_1.bool_t,
+    }
+
+# command
+
+/fff <boolean:true,false>
+
+## example
+
+command_2.command.register('fff', 'boolean example').overload((param, origin, output) => {
+    console.log(`boolean example> origin=${origin.getName()}`);
+    console.log(`value: ${param.b}`);
+}, {
+    b: nativetype_1.bool_t,
+});
+```
