@@ -14,7 +14,7 @@ command_2.command.register('aaa', 'bdsx command example').overload((param, origi
 
 # optional
 
-##example
+## example
 
 command_2.command.register('bbb', 'optional param example').overload((param, origin, output) => {
     console.log(`optional param example> origin=${origin.getName()}`);
@@ -27,3 +27,11 @@ command_2.command.register('bbb', 'optional param example').overload((param, ori
 });
         console.log(`second: ${param.second}`);
 ```
+```ts
+# empty parameters
+
+## example 
+
+command_2.command.register('ccc', 'empty params example').overload((param, origin, output) => {
+    console.log(`empty params example> origin=${origin.getName()}`);
+}, {});
