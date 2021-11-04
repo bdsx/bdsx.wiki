@@ -1,3 +1,4 @@
+```ts
 # rawtext
 
 { rawtext: command_1.CommandRawText });
@@ -7,6 +8,9 @@
 command_2.command.register('aaa', 'bdsx command example').overload((param, origin, output) => {
     console.log(param.rawtext.text);
 }, { rawtext: command_1.CommandRawText });
+
+```
+```ts
 
 # optional
 
@@ -22,3 +26,4 @@ command_2.command.register('bbb', 'optional param example').overload((param, ori
     second: [nativetype_1.CxxString, true],
 });
         console.log(`second: ${param.second}`);
+```
