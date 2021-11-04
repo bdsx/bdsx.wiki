@@ -17,3 +17,8 @@ command_2.command.register('bbb', 'optional param example').overload((param, ori
     console.log(`first: ${param.first}`);
     if (param.second !== undefined)
         console.log(`second: ${param.second}`);
+}, {
+    first: nativetype_1.int32_t,
+    second: [nativetype_1.CxxString, true],
+});
+        console.log(`second: ${param.second}`);
