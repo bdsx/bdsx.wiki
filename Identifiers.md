@@ -97,3 +97,53 @@ command_2.command.register('fff', 'boolean example').overload((param, origin, ou
     b: nativetype_1.bool_t,
 });
 ```
+
+```ts
+# json
+
+    {
+    json: connreq_1.JsonValue,
+    }
+
+# command
+
+/ggg <json:>
+
+# example
+
+command_2.command.register('ggg', 'json example').overload((param, origin, output) => {
+    console.log(`json example> origin=${origin.getName()}`);
+    console.log(`value: ${JSON.stringify(param.json.value())}`);
+}, {
+    json: connreq_1.JsonValue,
+});
+```
+
+```ts
+# hook direct
+
+  
+# command
+
+/whoaim
+
+# example  
+event_1.events.command.on((cmd, origin, ctx) => {
+    switch (cmd) {
+        case '/whoami':
+            if (ctx.origin.isServerCommandOrigin()) {
+                console.log('You are the server console');
+            }
+            else if (ctx.origin.isScriptCommandOrigin()) {
+                console.log('You are the script engine');
+            }
+            else {
+                console.log('You are ' + origin);
+            }
+            break;
+        default: return; // process the default command
+    }
+
+# def
+will test if you do the command on console or ingame
+```
