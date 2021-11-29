@@ -22,7 +22,7 @@ function getScore(target:Actor, objectives:string):null|number{
     let level = serverInstance.minecraft.getLevel();
     if (!(level instanceof Level)) return null;
     let score = level.getScoreboard();
-    let obj = score.getObjective(objectives)!;
+    let obj = score.getObjective(objectives);
     if (obj === null) return null;
     let id = score.getPlayerScoreboardId(target);
     return obj.getPlayerScore(id).value;
