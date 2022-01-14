@@ -1,5 +1,5 @@
-to bedrock scripting
-- This is a method using the result value of executeCommand
+In Bedrock Scripting API
+- This is a method using the result value of `executeCommand`
 ```ts
 function getScore(targetName: string, objectives: string, handler = (result: any) => {}) {
     system.executeCommand(`scoreboard players add @a[name="${targetName}",c=1] ${objectives} 0`, result => {
@@ -16,14 +16,25 @@ function getScore(targetName: string, objectives: string, handler = (result: any
 };
 ```
 
-to bdsx
+<br>
+In BDSX
+
 ```ts
-function getScore(target:Actor, objectives:string):null|number{
-    let level = serverInstance.minecraft.getLevel();
-    if (!(level instanceof Level)) return null;
-    let score = level.getScoreboard();
-    let obj = score.getObjective(objectives);
-    if (obj === null) return null;
-    let id = score.getPlayerScoreboardId(target);
-    return obj.getPlayerScore(id).value;
+import { Actor } from "bdsx/bds/actor";
+import { ScoreboardId } from "bdsx/bds/scoreboard";
+import { serverInstance } from "bdsx/bds/server";
+
+const level = serverInstance.minecraft.getLevel();
+const scoreboard = level.getScoreboard();
+
+function getEntityScore(entity: Actor, objectiveName: string): number | null {
+    const objective = scoreboard.getObjective(objectiveName);
+    if (objective === null) return null;
+
+    let id: ScoreboardId;
+    if (entity.isPlayer()) id = scoreboard.getPlayerScoreboardId(entity);
+    else id = scoreboard.getActorScoreboardId(entity);
+
+    return objective.getPlayerScore(id).value;
 }
+```
