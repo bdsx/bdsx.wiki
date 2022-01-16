@@ -1,10 +1,13 @@
 ```ts
-import { nethook, PacketId } from "bdsx";
-nethook.after(PacketId.Login).on((ptr, networkIdentifier, packetId)=>{
+import { events } from "bdsx/event";
+import { MinecraftPacketIds } from 'bdsx/bds/packetids';
+
+events.packetAfter(MinecraftPacketIds.Login).on((packet, networkIdentifier, packetId)=>{
     const ip = networkIdentifier.getAddress();
-    const cert = ptr.connreq.cert;
+    if (packet.connreq === null) return; // Wrong client version
+    const cert = packet.connreq.cert;
     const xuid = cert.getXuid();
     const username = cert.getId();
-    console.log(`${username}> IP=${ip}, XUID=${xuid}`);
+    console.log(`Connection: ${username}> IP=${ip}, XUID=${xuid}`);
 });
 ```
