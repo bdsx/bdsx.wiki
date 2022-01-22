@@ -10,7 +10,6 @@ Basic Minecraft features as usual.
 node.js features (?)
 Debug with Visual Studio Code (You can debug addons too)
 
-
 ## An example of what you can do with BDSX
 Grab the network packet + Get IP Address & XUID
 
@@ -27,9 +26,7 @@ events.packetAfter(MinecraftPacketIds.Login).on((ptr, networkIdentifier, packetI
 });
 ```
 
-
 ***
-
 
 ## Getting started - 
 
@@ -40,29 +37,34 @@ events.packetAfter(MinecraftPacketIds.Login).on((ptr, networkIdentifier, packetI
 
 [Wine](https://www.winehq.org/) (if using Linux)
 
-
-***
-### How to Install 
-
-***
-```
-1.Download the latest Version of Bdsx
-2.Make Folder then put the bdsx zip 
-3.extract the bdsx zip on the folder
-4.then click the update.bat
-5.after that click the bdsx.bat 
-then all done the server will start the running ;)
-```
-***
-
-### Recommended -
+### Recommended:
 
 [VSCode](https://code.visualstudio.com/)
 
+[GIT](https://git-scm.com/download)
+
+***
+### How to Install 
+***
+* Install with the terminal and GIT (Recommended)
+```sh
+git clone https://github.com/bdsx/bdsx.git # clone the project
+cd bdsx # Enter to the bdsx directory
+bdsx.bat # Run, bdsx.sh for Linux
+```
+* Install manually
+```
+1. Download the latest Version of Bdsx
+2. Make a folder then put the bdsx zip 
+3. Extract the bdsx zip on the folder
+3. Then click the bdsx.bat 
+then all done the server will start the running
+```
+***
 
 ## Starting server with VSCode
 
-```
+```sh
 1. Open the project with VSCode
 2. Open a terminal(Ctrl+Shift+｀)
 3. run `npm i` # install npm packages and BDS
@@ -72,19 +74,12 @@ run ./bdsx.bat (on Windows)
 run ./bdsx.sh (on Linux)
 ```
 
-## Starting server with Docker
-
-```
-docker run -ti karikera/bdsx
-```
-
-
 ***
 
 
 ## File Structure
 
-```
+```sh
 [bdsx project]
 ├ [bdsx] # Core Library
 ├ [addons] # This directory is for *.mcaddon & *.mcpack
@@ -99,12 +94,19 @@ docker run -ti karikera/bdsx
 # Please start your own code from ./index.ts
 ```
 
-
 ***
 
-
-### Discord for Q&A
+### Discord
 https://discord.gg/pC9XdkC
+
+### Docker Image
+https://hub.docker.com/r/karikera/bdsx
+
+### Bug Report
+https://github.com/bdsx/bdsx/issues
+
+### Hosting Support
+[<img src="https://github.com/bdsx/bdsx/blob/master/bdsx/images/supports/emh.png" height="15"> https://easyminecrafthosting.com/](https://easyminecrafthosting.com/) (Latin America)
 
 ### BDSX Core
 https://github.com/bdsx/bdsx-core
