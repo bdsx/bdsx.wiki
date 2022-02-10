@@ -34,10 +34,11 @@ To send packets, you'll need a `NetworkIdentifier` and make a packet to send. Th
 ```ts
 function sendMessage(message: string, netid: NetworkIdentifier):void
 {
-    var tp: TextPacket = TextPacket.create();
+    var tp: TextPacket = TextPacket.allocate();
     tp.name = "Server";
     tp.message = message;
     netid.sendPacket(network, tp);
+    tp.dispose();
 }
 ```
 
