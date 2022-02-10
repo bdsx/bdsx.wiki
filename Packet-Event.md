@@ -7,8 +7,8 @@ Receiving packet listener
 * `events.packetAfter`- listen C++ instance packet. it's the listener after processing. third phase.
 
 Sending packet listener
-* `events.packetSend` - listen c++ instance packet. not cancelable yet
-* `events.packetSendRaw` - listen serialized packet streams. not cancelable yet
+* `events.packetSend` - listen c++ instance packet.
+* `events.packetSendRaw` - listen serialized packet streams.
 
 packet listeners use [NativePointer](https://github.com/karikera/bdsx/wiki/NativePointer) to access the native buffer.
 
