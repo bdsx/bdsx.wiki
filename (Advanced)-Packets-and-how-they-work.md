@@ -4,7 +4,7 @@ Disclaimer: This wiki page is a tutorial for beginners on networking like me.
 Before reading: [Packet Event wiki](https://github.com/karikera/bdsx/wiki/Packet-Event)
 
 What are packets?
-Packets are data that is received and send by and from the server and/or clients.
+Packets are data that is received and sent by and from the server and/or clients.
 
 How are packets stored?
 Packets are composed of pointers, which point to a place(address) in your computer's memory. They are stored in a hex value. There are many tools online to convert hexadecimal to regular numbers(decimal). Other than that, a hexadecimal value can store more than one value.
@@ -30,7 +30,7 @@ events.packetRaw(PacketId.CraftingEvent).on((ptr, size, ni)=>{
 ```
 
 To send packets:
-To send packets, you'll need a `NetworkIdentifier` and make a packet to send. Then send it from `Packet.sendTo(NetworkIdentifier)`. There's a lot of packets type available.
+To send packets, you'll need a `NetworkIdentifier` and make a packet to send. Then send it from `Packet.sendTo(NetworkIdentifier)`. There are a lot of packets type available.
 ```ts
 function sendMessage(message: string, netid: NetworkIdentifier):void
 {
@@ -42,15 +42,13 @@ function sendMessage(message: string, netid: NetworkIdentifier):void
 }
 ```
 
-Below is an example of the inner structure of a TextPacket:
+Below is an example of the inner structure of a DisconnectPacket:
 ```ts
-export class TextPacket extends Packet
-{
-    name:string;
-    message:string;
+@nativeClass(null)
+export class DisconnectPacket extends Packet {
+    @nativeField(bool_t)
+    skipMessage:bool_t;
+    @nativeField(CxxString, 0x38)
+    message:CxxString;
 }
-TextPacket.abstract({
-    name: [CxxString, 0x38],
-    message: [CxxString, 0x58],
-});
 ```
