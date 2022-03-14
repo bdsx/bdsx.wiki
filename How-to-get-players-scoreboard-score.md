@@ -1,4 +1,5 @@
-In Bedrock Scripting API
+In Bedrock Scripting API.<br>
+**[The API will be removed. Don't use below code](https://www.minecraft.net/en-us/creator/article/removing-the-additional-modding-capabilities-feature)**
 - This is a method using the result value of `executeCommand`
 ```ts
 function getScore(targetName: string, objectives: string, handler = (result: any) => {}) {
