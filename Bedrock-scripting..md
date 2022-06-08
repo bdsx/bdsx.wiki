@@ -1,6 +1,8 @@
-> Caution!  
+> Caution!
 > The bedrock scripting API will be removed in March 2022.  
 > https://www.minecraft.net/en-us/creator/article/removing-the-additional-modding-capabilities-feature
+
+> ⚠️WARNING⚠️ It has already been deleted.
 
 Bedrock scripting is a java script / typescript made by minecraft themselves, it is used in addons, behaviour packs and such. BDSX hooks bedrock scripting so you can use the api anywhere (if you installed bdsx),
 here is a code snippet on how to register the scripting system in bdsx. 
