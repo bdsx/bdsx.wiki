@@ -1,7 +1,7 @@
 # **Welcome to BDSX wiki!**
 
 
-![](https://github.com/bdsx/bdsx/blob/master/bdsx/icon/icon.png?raw=true)
+![](https://raw.githubusercontent.com/bdsx/bdsx/master/bdsx/images/icon.png)
 
 ## Minecraft Bedrock Dedicated Server that supports [node.js](https://nodejs.org/).
 
