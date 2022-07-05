@@ -1,4 +1,4 @@
-
+# Example
 ```ts
 import { events } from "bdsx/event";
 
