@@ -1,4 +1,4 @@
-
+# Example
 ```ts
 import { TextPacket } from "bdsx/bds/packets";
 import { bedrockServer } from "bdsx/launcher";
