@@ -29,7 +29,7 @@ class This extends NativeClass {
     abstract();
   }
 }
-This.prototype.hello = procHacker.js("This::hello", CxxString, {this:This,structureReturn:true}, int_32t);
+This.prototype.hello = procHacker.js("This::hello", CxxString, {this:This,structureReturn:true}, int32_t);
 
 const varFromBdsSomewhere: This;
 console.log(varFromBdsSomewhere.hello(5));
