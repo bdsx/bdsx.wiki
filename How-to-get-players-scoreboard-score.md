@@ -15,7 +15,7 @@ function getEntityScore(entity: Actor, objectiveName: string): number | null {
     let id: ScoreboardId;
     if (entity.isPlayer()) id = g_scoreboard.getPlayerScoreboardId(entity);
     else id = g_scoreboard.getActorScoreboardId(entity);
-
-    return objective.getPlayerScore(id).value;
+    const info = objective.getPlayerScore(id);
+    return info.valid ? info.value : null;
 }
 ```
