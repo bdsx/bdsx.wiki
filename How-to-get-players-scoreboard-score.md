@@ -1,21 +1,20 @@
 
-In BDSX
+Example for getting scoreboard informations.
 
 ```ts
 import { Actor } from "bdsx/bds/actor";
 import { ScoreboardId } from "bdsx/bds/scoreboard";
-import { serverInstance } from "bdsx/bds/server";
+import { bedrockServer } from "bdsx/launcher";
 
-const level = serverInstance.minecraft.getLevel();
-const scoreboard = level.getScoreboard();
+const g_scoreboard = bedrockServer.level.getScoreboard();
 
 function getEntityScore(entity: Actor, objectiveName: string): number | null {
-    const objective = scoreboard.getObjective(objectiveName);
+    const objective = g_scoreboard.getObjective(objectiveName);
     if (objective === null) return null;
 
     let id: ScoreboardId;
-    if (entity.isPlayer()) id = scoreboard.getPlayerScoreboardId(entity);
-    else id = scoreboard.getActorScoreboardId(entity);
+    if (entity.isPlayer()) id = g_scoreboard.getPlayerScoreboardId(entity);
+    else id = g_scoreboard.getActorScoreboardId(entity);
 
     return objective.getPlayerScore(id).value;
 }
