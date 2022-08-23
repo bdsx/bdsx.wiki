@@ -14,3 +14,16 @@ command.register("Name", "description" /* Command permision */ CommandPermission
 })
 
 ```
+
+```ts
+
+### permission levels
+
+        // Normal
+	// Operator
+	// Host
+	// Automation
+	// Admin
+        // Internal
+
+```
