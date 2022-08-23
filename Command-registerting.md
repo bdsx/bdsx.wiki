@@ -1,5 +1,7 @@
 ```ts 
 
+### example 1
+
 import { ActorWildcardCommandSelector, CommandPermissionLevel } from "bdsx/bds/command"
 import { command } from "bdsx/command"
 
