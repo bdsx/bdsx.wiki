@@ -24,13 +24,13 @@ import { sendtext } from "../api";
 
 command.register('coord', 'coordinate?', CommandPermissionLevel.Operator).overload((param, origin, output)=>{
 
-    // get the actor from param
+    // get the target actor/player from param
     for(const actor of param.target.newResults(origin)){
 
-    // get the actor name
+    // get the actor/player name
     const name = actor.getName();
 
-    // getting players coordinate z, y, x
+    // getting actor/player coordinate z, y, x
     const x = actor.getPosition().x.toFixed(); 
     const z = actor.getPosition().z.toFixed(); 
     const y = actor.getPosition().y.toFixed();
