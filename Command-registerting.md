@@ -30,14 +30,15 @@ command.register('coord', 'coordinate?', CommandPermissionLevel.Operator).overlo
     // get the actor name
     const name = actor.getName();
 
-    const x = actor.getPosition().x.toFixed(); // getting players coordinate z, y, x
+    // getting players coordinate z, y, x
+    const x = actor.getPosition().x.toFixed(); 
     const z = actor.getPosition().z.toFixed(); 
     const y = actor.getPosition().y.toFixed();
         
         if(!origin.getEntity()){
             // console
-            // test if user is a player
 
+            // test if user is a player
             if(actor === undefined){
             // if player could'nt find 
                 console.error("There No Target")
@@ -50,6 +51,7 @@ command.register('coord', 'coordinate?', CommandPermissionLevel.Operator).overlo
         }
         if(actor === undefined){
         // ingame
+
         // if player could'nt find 
             sendtext(origin.getName(), `Theres No Target`)
         }
