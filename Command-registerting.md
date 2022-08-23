@@ -18,11 +18,11 @@ command.register("Name", "description" /* Command permision */ CommandPermission
 
 ```ts
 
-        // Normal
-	// Operator
-	// Host
-	// Automation
-	// Admin
-        // Internal
+// Normal
+// Operator
+// Host
+// Automation
+// Admin
+// Internal
 
 ```
