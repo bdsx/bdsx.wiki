@@ -25,23 +25,31 @@ import { sendtext } from "../api";
 command.register('coord', 'coordinate?', CommandPermissionLevel.Operator).overload((param, origin, output)=>{
     for(const actor of param.target.newResults(origin)){
     const name = actor.getName();
-    const x = actor.getPosition().x.toFixed();
-    const z = actor.getPosition().z.toFixed();
+    const x = actor.getPosition().x.toFixed(); // getting players coordinate z, y, x
+    const z = actor.getPosition().z.toFixed(); 
     const y = actor.getPosition().y.toFixed();
         
         if(!origin.getEntity()){
+            // console
+            // test if user is a player
+
             if(actor === undefined){
+            // if player could'nt find 
                 console.error("There No Target")
             }
             else if(actor){
+            // output 
                 console.log(`name: ${name}\nPosition: \nX: ${x.yellow} \nY: ${y.yellow} \nX: ${z.yellow}`);
             }
             
         }
         if(actor === undefined){
+        // ingame
+        // if player could'nt find 
             sendtext(origin.getName(), `Theres No Target`)
         }
         else if(actor){
+        // output 
         sendtext(origin.getName(), `§aname: §e${name}\n§aPosition: \n§aX:§e ${x} \n§aY:§e ${y} \n§aX:§e ${z}`)
         }
 
