@@ -28,10 +28,10 @@ function sendText(name: string, message: string) {
 command.register("coord", "coordinate?", CommandPermissionLevel.Operator).overload(
     (param, origin, output) => {
         // get the target actor/player from param
+        const originName = origin.getName();
         for (const actor of param.target.newResults(origin)) {
             // get the actor/player name
             const name = actor.getName();
-
             const position = actor.getPosition();
 
             // getting actor/player coordinate z, y, x
@@ -41,9 +41,9 @@ command.register("coord", "coordinate?", CommandPermissionLevel.Operator).overlo
 
             if (origin.isServerCommandOrigin()) {
                 console.log(`name: ${name}\nPosition: \nX: ${x.yellow} \nY: ${y.yellow} \nX: ${z.yellow}`);
+            } else {
+                sendText(originName, `§aname: §e${name}\n§aPosition: \n§aX:§e ${x} \n§aY:§e ${y} \n§aX:§e ${z}`);
             }
-
-            sendText(origin.getName(), `§aname: §e${name}\n§aPosition: \n§aX:§e ${x} \n§aY:§e ${y} \n§aX:§e ${z}`);
         }
     },
     {
