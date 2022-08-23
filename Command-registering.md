@@ -39,7 +39,7 @@ command.register("coord", "coordinate?", CommandPermissionLevel.Operator).overlo
             const z = position.z.toFixed();
             const y = position.y.toFixed();
 
-            if (!origin.isServerCommandOrigin()) {
+            if (origin.isServerCommandOrigin()) {
                 console.log(`name: ${name}\nPosition: \nX: ${x.yellow} \nY: ${y.yellow} \nX: ${z.yellow}`);
             }
 
