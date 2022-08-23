@@ -23,8 +23,13 @@ import { command } from "bdsx/command"
 import { sendtext } from "../api";
 
 command.register('coord', 'coordinate?', CommandPermissionLevel.Operator).overload((param, origin, output)=>{
+
+    // get the actor from param
     for(const actor of param.target.newResults(origin)){
+
+    // get the actor name
     const name = actor.getName();
+
     const x = actor.getPosition().x.toFixed(); // getting players coordinate z, y, x
     const z = actor.getPosition().z.toFixed(); 
     const y = actor.getPosition().y.toFixed();
@@ -56,6 +61,7 @@ command.register('coord', 'coordinate?', CommandPermissionLevel.Operator).overlo
     }
     
 },{
+    // params
     target: ActorWildcardCommandSelector,
 })
 
