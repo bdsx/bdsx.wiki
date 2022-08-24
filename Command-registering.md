@@ -25,13 +25,17 @@ const commandFactory = command.register("name", "description", //permissionlevel
 factory.overload((param, origin, output)=>{
     //your code here :]
 },{
-    yes: command.enum("yes", {"yes": 0}), // idk how the hec it work but u need this ("yes", {"yes": 0}) or it wont work if u just put ("yes") nothing popup
+    // single param 
+    test1: command.enum("test1", {"test1": 0}), // idk how the hec it work but u need this ("yes", {"yes": 0}) or it wont work if u just put ("yes") nothing popup
 
 })
 factory.overload((param, origin, output)=>{
     //your code here :]
 },{
-    no: command.enum("yes", {"yes": 0}),
+    // multiple param
+    test2: command.enum("test2", {"test2": 0}),
+    text: CxxString
+    // it would look like this /name test2 hello world
 })
 
 ```
