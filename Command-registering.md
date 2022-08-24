@@ -1,4 +1,4 @@
-### example 1
+### example registering command
 ```ts 
 
 import { ActorWildcardCommandSelector, CommandPermissionLevel } from "bdsx/bds/command"
@@ -10,6 +10,28 @@ command.register("Name", "description" /* Command permision */ CommandPermission
     // params here
     // example
     target: ActorWildcardCommandSelector,
+})
+
+```
+
+### Creating command suggestion
+
+```ts
+// example when u do /test it popup with /test yes, /test test etc
+
+const commandFactory = command.register("name", "description", //permissionlevel) 
+
+// here u make the code 
+factory.overload((param, origin, output)=>{
+    //your code here :]
+},{
+    yes: command.enum("yes", {"yes": 0}), // idk how the hec it work but u need this ("yes", {"yes": 0}) or it wont work if u just put ("yes") nothing popup
+
+})
+factory.overload((param, origin, output)=>{
+    //your code here :]
+},{
+    no: command.enum("yes", {"yes": 0}),
 })
 
 ```
