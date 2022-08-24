@@ -1,4 +1,4 @@
-### example registering command
+### registering command
 ```ts 
 
 import { ActorWildcardCommandSelector, CommandPermissionLevel } from "bdsx/bds/command"
