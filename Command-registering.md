@@ -40,7 +40,7 @@ factory.overload((param, origin, output)=>{
 
 ```
 
-### example 2 getting players coordinate
+### example 1 getting players coordinate
 
 ```ts
 import { ActorCommandSelector, CommandPermissionLevel } from "bdsx/bds/command";
