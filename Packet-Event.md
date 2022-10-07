@@ -22,14 +22,14 @@ events.packetRaw(MinecraftPacketIds.Login).on((ptr, size) => {
     // Serialized packet buffer, Cancelable
 });
 
-events.packetBefore(MinecraftPacketIds.Login).on(ptr => {
+events.packetBefore(MinecraftPacketIds.Login).on(pkt => {
     // C++ class packet, Cancelable
 });
 
-events.packetAfter(MinecraftPacketIds.Login).on((ptr, networkIdentifier) => {
+events.packetAfter(MinecraftPacketIds.Login).on((pkt, networkIdentifier) => {
     // C++ class packet, Non-Cancelable (It's already executed)
     const ip = networkIdentifier.getAddress();
-    const cert = ptr.connreq?.cert;
+    const cert = pkt.connreq?.getCertificate();
     if (cert === null) return;
     console.log(`${cert.getId()}> IP=${ip}, XUID=${cert.getXuid()}`);
 });
