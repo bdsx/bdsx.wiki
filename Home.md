@@ -16,10 +16,10 @@ Grab the network packet + Get IP Address & XUID
 ```js
 import { events } from "bdsx/events";
 import { MinecraftPacketIds } from 'bdsx/bds/packetids';
-events.packetAfter(MinecraftPacketIds.Login).on((ptr, networkIdentifier, packetId)=>{
+events.packetAfter(MinecraftPacketIds.Login).on((pkt, networkIdentifier, packetId)=>{
     const ip = networkIdentifier.getAddress();
-    if (ptr.connreq === null) return; // Wrong version client
-    const cert = ptr.connreq.cert;
+    if (pkt.connreq === null) return; // Wrong version client
+    const cert = pkt.connreq.getCertificate();
     const xuid = cert.getXuid();
     const username = cert.getId();
     console.log(`Connection: ${username}> IP=${ip}, XUID=${xuid}`);
