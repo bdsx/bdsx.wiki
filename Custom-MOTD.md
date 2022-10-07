@@ -14,5 +14,5 @@ setInterval(() => {
     if (i === motd.length) {
         i = 0;
     }
-});
+}, 1000);
 ```
