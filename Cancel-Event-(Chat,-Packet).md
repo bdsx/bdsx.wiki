@@ -5,8 +5,8 @@ import { MinecraftPacketIds } from "bdsx/bds/packetids";
 import { events } from "bdsx/event";
 import { CANCEL } from "bdsx/common";
 
-events.packetSend(MinecraftPacketIds.Text).on(ev=>{
-   if (ev.message.startsWith('!')) {
+events.packetSend(MinecraftPacketIds.Text).on((pkt)=>{
+   if (pkt.message.startsWith('!')) {
       return CANCEL; // it will block chats that start with '!'
    }
 });
