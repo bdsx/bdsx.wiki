@@ -4,6 +4,10 @@ namespace events
 {
     // ...
 
+    /**
+    * global error listeners
+    * if returns 'CANCEL', then default error printing is disabled
+    */
     export const error = Event.errorHandler;
 
     export function errorFire(err:unknown):void {
