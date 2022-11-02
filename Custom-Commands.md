@@ -10,7 +10,7 @@ command.register('echo', 'repeat text').overload((param, origin, output)=>{
 ### Register commands with a permission level
 ```ts
 import { CommandRawText } from "bdsx/bds/command";
-command.register(‘echo’, ‘repeat text’, CommandPermissionLevel.Operator).overload((param, origin, output) => { //makes it so only people with Operator can use and see the command
+command.register('echo', 'repeat text', CommandPermissionLevel.Operator).overload((param, origin, output) => { //makes it so only people with Operator can use and see the command
      console.log(param.rawtext.text);
 }, { rawtext:CommandRawText });
 ```
@@ -23,11 +23,9 @@ events.command.on((cmd, origin, ctx)=>{
     case 'whoami':
         if (ctx.origin.isServerCommandOrigin()) {
             console.log('You are the server console');
-        } else if (ctx.origin.isScriptCommandOrigin()) {
-            console.log('You are the script engine');
         } else {
             console.log('You are '+origin);
-		}
+        }
         break;
     default: return; // process the default command
 	}
