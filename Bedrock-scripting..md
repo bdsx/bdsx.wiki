@@ -1,5 +1,5 @@
 > Caution!
-> The bedrock scripting API removed.  
+> The bedrock scripting API was removed.  
 > https://www.minecraft.net/en-us/creator/article/removing-the-additional-modding-capabilities-feature
 
 > ⚠️WARNING⚠️ It has already been deleted.
