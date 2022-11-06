@@ -4,12 +4,12 @@
 import { ActorWildcardCommandSelector, CommandPermissionLevel } from "bdsx/bds/command"
 import { command } from "bdsx/command"
 
-command.register("Name", "description" /* Command permision */ CommandPermissionLevel.Normal).overload((param, origin, output)=> {
+command.register("Name", "description", /* Command permision */ CommandPermissionLevel.Normal).overload((param, origin, output)=> {
     // your codes here :]
 },{
     // params here
     // example
-    target: ActorWildcardCommandSelector,
+    target: ActorWildcardCommandSelector
 })
 
 ```
@@ -17,7 +17,7 @@ command.register("Name", "description" /* Command permision */ CommandPermission
 ### Creating command suggestion
 
 ```ts
-// example when u do /test it popup with /test yes, /test test etc
+// example when you do /test it popup with /test yes, /test test etc
 
 const commandFactory = command.register("name", "description", //permissionlevel) 
 
@@ -48,6 +48,7 @@ import { command } from "bdsx/command";
 import { bedrockServer } from "bdsx/launcher";
 
 function sendText(name: string, message: string) {
+    //Use TextPacket instead.
     bedrockServer.executeCommand(`tellraw "${name}" {"rawtext":[{"text":"${message}"}]}`);
 }
 
@@ -57,7 +58,7 @@ command.register("coord", "coordinate?", CommandPermissionLevel.Operator).overlo
         const originName = origin.getName();
         for (const actor of param.target.newResults(origin)) {
             // get the actor/player name
-            const name = actor.getName();
+            const name = actor.getNameTag();
             const position = actor.getPosition();
 
             // getting actor/player coordinate z, y, x
