@@ -1,5 +1,5 @@
 > Caution!  
-> The bedrock scripting API will be removed in March 2022.  
+> The bedrock scripting API was removed! 
 > https://www.minecraft.net/en-us/creator/article/removing-the-additional-modding-capabilities-feature
 
 You can get an entity object from events. and the entity object has an inventory container component.
