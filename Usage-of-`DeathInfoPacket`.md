@@ -11,4 +11,4 @@ events.packetSend(MinecraftPacketIds.DeathInfo).on((pkt, ni, id) => {
     pkt.info.second.set(0, "Server");
 });
 ```
-![image](https://i.ibb.co/P1mmL2S/20220718-203304.png)
+![image](https://i.ibb.co/vLwwFNt/BDSX-Wiki-Update-Death-Info-Packet.png)
