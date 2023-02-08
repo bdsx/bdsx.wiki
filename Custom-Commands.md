@@ -1,6 +1,7 @@
 
 ### Register commands
 ```ts
+import { command } from "bdsx/command";
 import { CommandRawText } from "bdsx/bds/command";
 command.register('echo', 'repeat text').overload((param, origin, output)=>{
     console.log(param.rawtext.text);
@@ -9,6 +10,7 @@ command.register('echo', 'repeat text').overload((param, origin, output)=>{
 
 ### Register commands with a permission level
 ```ts
+import { command } from "bdsx/command";
 import { CommandRawText } from "bdsx/bds/command";
 command.register('echo', 'repeat text', CommandPermissionLevel.Operator).overload((param, origin, output) => { //makes it so only people with Operator can use and see the command
      console.log(param.rawtext.text);
