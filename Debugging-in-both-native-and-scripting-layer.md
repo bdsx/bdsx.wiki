@@ -1,10 +1,12 @@
-This tutorial will lead you to debug with both VSCode and Ghidra.
+This tutorial will lead you to debug with both VSCode and debuggers compatible with WinDbg server. This tutorial takes Ghidra as an example.
 
 This tutorial is not useful to you if you do not care about what happened in native layer.
 
+In general, debugging with VSCode and attaching the debugger to the process is the simplest way. However, attaching a process must be done by hand. This solution is more convenient than it and will automatically load the corresponding PDB file when called as well.
+
 ## Prerequisites
 
-- WinDbg Preview ([Minecraft Store](https://www.microsoft.com/store/productId/9PGJGD53TN86))
+- WinDbg ([Install the Windows debugger](https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/))
 - Ghidra ([Homepage](https://ghidra-sre.org/))
 
 ## Add a new configuration to launch.json
@@ -15,7 +17,7 @@ This tutorial is not useful to you if you do not care about what happened in nat
     "cwd": "${workspaceFolder}/bedrock_server",
     "type": "legacy-node",
     "request": "launch",
-    "name": "Launch BDSX in WinDbg Preview",
+    "name": "Launch BDSX in WinDbg",
     "runtimeArgs": [
         "-server",
         "tcp:port=5005,server=localhost",
@@ -39,8 +41,8 @@ If you need bedrock server to pause at the begining, you can remove `"-g"` from 
 
 ## Configure Ghidra
 
-1. Start debugging (press F5) using the configuration below in VSCode. This will launch WinDbg Preview.
-2. Break execution (press Ctrl + Break) in WinDbg Preview. Otherwise, debuggee may not respond to Ghidra.
+1. Start debugging (press F5) using the configuration below in VSCode. This will launch WinDbg.
+2. Break execution (press Ctrl + Break) in WinDbg. Otherwise, debuggee may not respond to Ghidra.
 3. Open the bedrock server executable with Debugger Tool in Ghidra.
 4. Select Debugger Menu -> Debug \<Project File Name\> -> in dbgeng locally via GADP.
 5. Set DebugConnect options (.server) to `tcp:Port=5005,Server=localhost`, leave other options to their defaults:
@@ -60,11 +62,11 @@ If you need bedrock server to pause at the begining, you can remove `"-g"` from 
 3. Expand Sessions -> \[0\] -> Processes ->  \[0\] -> Threads -> First Node -> Stack. This will notify Ghidra to load stack data of main thread.
 4. Use Symbol Tree or other window to locate the function you want to break in.
 5. Right click in Listing or Decompile, click Set breakpoint -> SW_EXECUTE.
-6. You will find breakpoint is available in WinDbg Preview.
+6. You will find breakpoint is available in WinDbg.
 
 You can expand Debug -> Breakpoints in Objects window to notify Ghidra Debugger sync breakpoint states. Sometimes refreshing the process node (Select process node and click Refresh Node button) is required.
 
-## Set breakpoints via WinDbg Preview
+## Set breakpoints via WinDbg
 
 1. Break the execution.
 2. Click Breakpoints -> New.
