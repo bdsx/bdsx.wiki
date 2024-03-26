@@ -15,3 +15,4 @@ bdsx uses node-chakra-core. and it cannot run native modules for the original no
 * socket.io - use 2.1.1
 * sqlite3 - It's the Native Module. Need to rebuild with chakra-core
 * node-canvas - It's the Native Module. Need to rebuild with chakra-core
+* cron - Script version problem. need to use the older version (worked with `v2.1.0`)
